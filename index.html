@@ -576,8 +576,7 @@
     ];
 
     const hotIds = new Set(["ai-prompt", "ai-summary", "d-pass", "d-focus", "g-ttt", "g-rps", "isl-tasbeeh", "isl-adhkar"]);
-  </script>
-  <script>
+    <script>
     let activeCat = "all";
     let activeSub = "الكل";
     let favOnly = false;
@@ -1043,16 +1042,96 @@
           if (!amt || amt <= 0) return;
           document.getElementById("zakatOut").textContent = `قيمة الزكاة المستحقة (2.5%): ${(amt * 0.025).toFixed(2)}`;
         };
-      } else {
+      } else if (item.type === "generic_ai") {
         body.innerHTML = `
-          <p>${item.desc}</p>
-          <div class="out-box">تم تفعيل <strong>${item.title}</strong> بنجاح داخل <strong>موقع حازم وهبة</strong> وحصلت على +${item.pts} نقطة!</div>
-          <button class="tool-btn" id="extraBoostBtn">تنفيذ مهمة سريعة داخل الأداة (+10 نقاط)</button>
-          <div id="boostMsg" class="reward-msg"></div>
+          <p>اكتب موضوعك أو سؤالك لتوليد نتيجة ذكية فورية عبر <strong>${item.title}</strong>:</p>
+          <input id="genAiTopic" placeholder="مثال: أفكار مشاريع، خطة عمل، أو شرح موضوع..." />
+          <button class="tool-btn" id="runGenAiBtn">⚡ تشغيل الأداة الذكية</button>
+          <div id="genAiOut" class="out-box">أدخل موضوعك واضغط على زر التشغيل.</div>
         `;
-        document.getElementById("extraBoostBtn").onclick = () => {
-          addPoints(10, `مهمة إضافية في ${item.title}`);
-          document.getElementById("boostMsg").textContent = "تمت إضافة +10 نقاط جديدة لرصيدك!";
+        document.getElementById("runGenAiBtn").onclick = () => {
+          const topic = document.getElementById("genAiTopic").value.trim() || "موضوع عام";
+          document.getElementById("genAiOut").textContent =
+            `🤖 نتيجة (${item.title}):\n` +
+            `• الفكرة الأساسية: تحليل شامل ومباشر حول "${topic}".\n` +
+            `• الخطوة الأولى: تحديد الهدف بوضوح وتقسيمه إلى مهام صغيرة.\n` +
+            `• الخطوة الثانية: البدء بالتنفيذ العملي وقياس النتائج أولاً بأول.\n` +
+            `• نصيحة سريعة: الاستمرارية أهم من الكمال في البداية.`;
+          addPoints(10, `إتمام مهمة داخل ${item.title}`);
+        };
+      } else if (item.type === "generic_daily") {
+        body.innerHTML = `
+          <p>أدخل رقماً أو نصاً لاستخدام <strong>${item.title}</strong>:</p>
+          <input id="genDailyVal" placeholder="أدخل قيمة أو نصاً أو رقماً..." />
+          <button class="tool-btn" id="runGenDailyBtn">🛠️ تنفيذ الأداة</button>
+          <div id="genDailyOut" class="out-box">النتيجة ستظهر هنا.</div>
+        `;
+        document.getElementById("runGenDailyBtn").onclick = () => {
+          const raw = document.getElementById("genDailyVal").value.trim();
+          const num = Number(raw);
+          if (!raw) {
+            document.getElementById("genDailyOut").textContent = "من فضلك أدخل نصاً أو رقماً أولاً.";
+            return;
+          }
+          if (!isNaN(num)) {
+            document.getElementById("genDailyOut").textContent =
+              `📊 حسابات (${item.title}):\n` +
+              `• الرقم المدخل: ${num}\n` +
+              `• الضعف (×2): ${num * 2}\n` +
+              `• النسبة 10%: ${(num * 0.1).toFixed(2)}\n` +
+              `• النسبة 15%: ${(num * 0.15).toFixed(2)}`;
+          } else {
+            const words = raw.split(/\s+/).length;
+            const rev = raw.split("").reverse().join("");
+            document.getElementById("genDailyOut").textContent =
+              `📝 معالجة النص (${item.title}):\n` +
+              `• عدد الكلمات: ${words} | عدد الحروف: ${raw.length}\n` +
+              `• النص معكوساً: ${rev}`;
+          }
+          addPoints(10, `استخدام أداة ${item.title}`);
+        };
+      } else if (item.type === "generic_game") {
+        const target = Math.floor(Math.random() * 20) + 1;
+        let attempts = 0;
+        body.innerHTML = `
+          <p>تحدٍ سريع في <strong>${item.title}</strong>: اختر رقماً بين 1 و 20 وحاول إصابته!</p>
+          <input type="number" id="genGameGuess" min="1" max="20" placeholder="رقم من 1 إلى 20" />
+          <button class="tool-btn" id="runGenGameBtn">🎮 جرّب الآن</button>
+          <div id="genGameOut" class="out-box">أدخل رقماً للبدء...</div>
+        `;
+        document.getElementById("runGenGameBtn").onclick = () => {
+          const g = Number(document.getElementById("genGameGuess").value);
+          if (!g || g < 1 || g > 20) {
+            document.getElementById("genGameOut").textContent = "اكتب رقماً صحيحاً بين 1 و 20.";
+            return;
+          }
+          attempts++;
+          if (g === target) {
+            document.getElementById("genGameOut").textContent =
+              `🏆 كسبت التحدي! الرقم كان (${target}) بعد ${attempts} محاولة (+15 نقطة إضافية).`;
+            addPoints(15, `الفوز في ${item.title}`);
+          } else {
+            document.getElementById("genGameOut").textContent =
+              g < target ? `⬆️ جرّب رقماً أكبر من ${g} (محاولة رقم ${attempts})` : `⬇️ جرّب رقماً أصغر من ${g} (محاولة رقم ${attempts})`;
+          }
+        };
+      } else {
+        const cards = [
+          "🕊️ اللهم اغفر لضحايا حادث الدائري وارحمهم واجعل قبورهم روضة من رياض الجنة.",
+          "📿 ذكر اليوم: «سبحان الله وبحمده، سبحان الله العظيم».",
+          "🤲 دعاء: «اللهم ارزقنا علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً».",
+          "✨ فائدة: الإكثار من الاستغفار يفتح أبواب الطمأنينة والفرج."
+        ];
+        let idx = 0;
+        body.innerHTML = `
+          <p>بطاقة تفاعلية ضمن <strong>${item.title}</strong>:</p>
+          <div id="genIslOut" class="out-box" style="font-size:1.05rem;font-weight:700;">${cards[0]}</div>
+          <button class="tool-btn" id="nextIslCardBtn">🕌 بطاقة / ذكر التالي (+10 نقاط)</button>
+        `;
+        document.getElementById("nextIslCardBtn").onclick = () => {
+          idx = (idx + 1) % cards.length;
+          document.getElementById("genIslOut").textContent = cards[idx];
+          addPoints(10, `قراءة ذكر أو بطاقة في ${item.title}`);
         };
       }
     }
@@ -1237,6 +1316,7 @@
     document.querySelectorAll("[data-close]").forEach(btn => {
       btn.onclick = () => {
         clearInterval(blitzInterval);
+        clearInterval(focusInterval);
         document.getElementById(btn.dataset.close).classList.add("hidden");
       };
     });
