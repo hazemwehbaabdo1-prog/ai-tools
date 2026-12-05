@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>موقع حازم وهبة | منصة الأدوات والذكاء الاصطناعي والألعاب والقسم الإسلامي</title>
+  <title>ركن المذاكرة الجماعية | أنا وصحابي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -17,1343 +17,782 @@
       --purple: #a855f7;
       --gold: #f59e0b;
       --emerald: #10b981;
+      --rose: #f43f5e;
       --border: #1e293b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; }
 
-    .memorial-bar {
-      background: linear-gradient(90deg, #064e3b, #0f172a 50%, #064e3b);
-      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 10px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .memorial-msg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.9rem; }
-    .memorial-tag { background: rgba(16,185,129,0.2); color: #6ee7b7; padding: 2px 10px; border-radius: 999px; font-weight: 800; }
-    .memorial-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-ameen { background: var(--emerald); color: #022c22; border: none; padding: 6px 14px; border-radius: 9px; font-weight: 800; cursor: pointer; }
-    .ameen-stat { font-size: 0.85rem; color: #cbd5e1; }
-
-    .site-header {
-      max-width: 1340px; margin: 18px auto; padding: 18px 22px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .brand-logo {
-      width: 54px; height: 54px; border-radius: 15px;
-      background: linear-gradient(135deg, var(--sky), var(--purple));
-      display: grid; place-items: center; font-weight: 900; font-size: 1.25rem; color: #fff;
-    }
-    .brand h1 { font-size: 1.5rem; font-weight: 900; }
-    .brand p { font-size: 0.86rem; color: var(--muted); }
-    .top-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .top-btn { border: none; padding: 9px 14px; border-radius: 11px; font-weight: 800; cursor: pointer; transition: transform .15s; }
-    .top-btn:hover { transform: translateY(-2px); }
-    .btn-ranks { background: linear-gradient(135deg, #d97706, #facc15); color: #111827; }
-    .btn-daily { background: linear-gradient(135deg, #7e22ce, #c084fc); color: #fff; }
-    .btn-surprise { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #082f49; }
-    .btn-blitz { background: linear-gradient(135deg, #e11d48, #f97316); color: #fff; }
-    .btn-cert { background: linear-gradient(135deg, #059669, #34d399); color: #022c22; }
-
-    .top-grid {
-      max-width: 1340px; margin: 0 auto 20px; padding: 0 18px;
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px;
-    }
-    .member-card {
-      background: var(--card); border-radius: 18px; padding: 18px; border: 2px solid #92400e;
-      transition: border-color .3s, box-shadow .3s;
-    }
-    .frame-bronze { border-color: #b45309; box-shadow: 0 0 14px rgba(180,83,9,.2); }
-    .frame-silver { border-color: #cbd5e1; box-shadow: 0 0 18px rgba(203,213,225,.25); }
-    .frame-gold { border-color: #facc15; box-shadow: 0 0 22px rgba(250,204,21,.32); }
-    .frame-neon { border-color: #38bdf8; box-shadow: 0 0 26px rgba(56,189,248,.45); }
-    .frame-legend { border-color: #ec4899; box-shadow: 0 0 30px rgba(236,72,153,.5); }
-
-    .member-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .avatar-circle { width: 58px; height: 58px; border-radius: 50%; background: var(--card-2); display: grid; place-items: center; font-size: 1.8rem; }
-    .member-meta { flex: 1; }
-    .member-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .icon-edit-btn { background: var(--card-2); border: 1px solid #334155; color: #fff; border-radius: 7px; padding: 2px 8px; cursor: pointer; font-size: 0.85rem; }
-    .rank-tag { display: inline-block; margin-top: 4px; background: rgba(56,189,248,.15); color: var(--sky); padding: 2px 11px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; }
-    .boost-pill { background: rgba(245,158,11,.2); color: #fde047; border: 1px solid rgba(245,158,11,.45); padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
-    .boost-pill.hidden { display: none; }
-    .pts-box { background: var(--bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 13px; text-align: center; }
-    .pts-box span { display: block; font-size: 0.76rem; color: var(--muted); }
-    .pts-box strong { font-size: 1.4rem; color: var(--gold); }
-
-    .prog-labels { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
-    .prog-track { width: 100%; height: 10px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--gold)); transition: width .35s; }
-
-    .custom-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--muted); }
-    .custom-controls select { background: var(--bg); color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 4px 9px; }
-
-    .side-stack { display: flex; flex-direction: column; gap: 14px; }
-    .panel-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; margin-bottom: 6px; }
-    .hourly-badge { background: rgba(168,85,247,.2); color: #e9d5ff; padding: 2px 9px; border-radius: 8px; font-size: 0.82rem; }
-    .quest-desc { font-size: 0.88rem; color: #e2e8f0; margin-bottom: 8px; }
-    .quest-foot { display: flex; justify-content: space-between; align-items: center; }
-    .btn-claim { background: var(--gold); color: #111827; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-    .btn-claim:disabled { opacity: .45; cursor: not-allowed; }
-    .log-list { list-style: none; max-height: 112px; overflow-y: auto; font-size: 0.83rem; color: var(--muted); }
-    .log-list li { padding: 4px 0; border-bottom: 1px dashed rgba(148,163,184,.12); }
-
-    .catalog-wrap { max-width: 1340px; margin: 0 auto 40px; padding: 0 18px; }
-    .search-row { display: flex; gap: 10px; margin-bottom: 12px; }
-    .search-row input { flex: 1; padding: 11px 15px; border-radius: 12px; border: 1px solid #334155; background: var(--card); color: #fff; font-size: 0.96rem; }
-    .btn-fav { background: var(--card-2); color: var(--gold); border: 1px solid #334155; padding: 0 15px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-    .btn-fav.active { background: var(--gold); color: #111827; }
-
-    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .tab-pill { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-    .tab-pill.active { background: var(--sky); color: #082f49; border-color: var(--sky); }
-
-    .sub-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
-    .sub-pill { background: var(--card-2); color: #cbd5e1; border: none; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; font-weight: 700; }
-    .sub-pill.active { background: var(--purple); color: #fff; }
-
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
-    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: transform .18s, border-color .18s; }
-    .item-card:hover { transform: translateY(-3px); border-color: var(--sky); }
-    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
-    .cat-badge { font-size: 0.75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(56,189,248,.14); color: var(--sky); }
-    .hot-tag { background: rgba(244,63,94,.18); color: #fda4af; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
-    .star-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
-    .item-card h3 { font-size: 1.03rem; }
-    .item-card p { font-size: 0.84rem; color: var(--muted); }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; }
-    .pts-gain { font-size: 0.8rem; color: var(--emerald); font-weight: 800; }
-    .btn-launch { background: #2563eb; color: #fff; border: none; padding: 6px 13px; border-radius: 9px; font-weight: 800; cursor: pointer; }
-    .load-more-wrap { text-align: center; margin-top: 22px; }
-    .btn-more { background: var(--card-2); color: #fff; border: 1px solid #475569; padding: 10px 22px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.84); display: grid; place-items: center; padding: 14px; z-index: 999; }
-    .modal-backdrop.hidden { display: none; }
-    .modal-box { background: var(--card); border: 1px solid #334155; border-radius: 20px; width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 20px; }
-    .modal-box.wide { max-width: 980px; }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .btn-x { background: var(--card-2); color: #fff; border: none; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-weight: 900; }
-
-    .ranks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 13px; }
-    .rank-box { background: var(--bg); border: 1px solid #334155; border-radius: 14px; padding: 14px; }
-    .rank-box.unlocked { border-color: var(--emerald); }
-    .rank-box ul { margin-top: 8px; padding-right: 18px; font-size: 0.82rem; color: #cbd5e1; }
-    .rank-box li { margin-bottom: 4px; }
-
-    .rewards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: center; }
-    .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .pointer-arrow { font-size: 1.4rem; color: var(--gold); }
-    .wheel-circle {
-      width: 175px; height: 175px; border-radius: 50%; border: 5px solid #fff;
-      background: conic-gradient(#ef4444 0 60deg, #f59e0b 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #8b5cf6 240deg 300deg, #ec4899 300deg 360deg);
-      transition: transform 3.5s cubic-bezier(.17,.67,.12,.99);
-    }
-    .mystery-icon { font-size: 3.8rem; margin: 16px 0; }
-    .btn-action { background: linear-gradient(135deg, var(--sky), var(--purple)); color: #fff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
-    .reward-msg { font-size: 0.86rem; color: var(--gold); min-height: 24px; margin-top: 6px; font-weight: 700; }
-
-    .levelup-box { text-align: center; }
-    .levelup-badge { display: inline-block; margin: 12px 0; padding: 8px 18px; border-radius: 12px; background: rgba(245,158,11,.2); color: #fde047; font-size: 1.25rem; font-weight: 900; }
-    .perks-box { text-align: right; background: var(--bg); padding: 14px; border-radius: 12px; margin: 12px 0 16px; }
-
-    .tool-stage input, .tool-stage textarea, .tool-stage select {
-      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid #334155;
-      background: var(--bg); color: #fff; margin: 7px 0;
-    }
-    .tool-btn { background: var(--emerald); color: #022c22; border: none; padding: 8px 15px; border-radius: 9px; font-weight: 800; cursor: pointer; margin: 5px 4px 5px 0; }
-    .tool-btn.sec { background: #334155; color: #fff; }
-    .out-box { background: var(--bg); border: 1px solid #334155; border-radius: 12px; padding: 13px; margin-top: 10px; white-space: pre-wrap; }
-
-    .cert-card {
-      background: linear-gradient(135deg, #0f172a, #1e1b4b, #064e3b);
-      border: 2px solid var(--gold); border-radius: 18px; padding: 22px; text-align: center; margin-bottom: 14px;
-    }
-    .cert-card h3 { font-size: 1.45rem; color: #fde047; margin: 8px 0; }
-    .cert-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .cert-stat-box { background: rgba(7,13,25,.7); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px; }
-    .blitz-banner {
-      background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.4); border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
     }
 
-    footer { text-align: center; padding: 20px; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.88rem; }
-    @media (max-width: 860px) { .top-grid, .rewards-grid { grid-template-columns: 1fr; } }
+    body {
+      background: radial-gradient(circle at top, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 45px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--sky), var(--emerald));
+      color: #04131c;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--card-2);
+      border: 1px solid #2b3a55;
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .stat-pill span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-pill strong {
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .stat-pill.emerald strong {
+      color: var(--emerald);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+    }
+
+    .badge.break {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .timer-box {
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid #24324d;
+      border-radius: 18px;
+      padding: 20px 14px;
+      margin-bottom: 14px;
+    }
+
+    .timer-digits {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      margin: 6px 0;
+    }
+
+    .timer-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .mode-switch, .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky), #2563eb);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #032218;
+    }
+
+    .btn-warn {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #181003;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #334155;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .form-inline {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #2b3a55;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sky);
+    }
+
+    .task-list, .note-list, .pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .task-item {
+      background: var(--bg);
+      border: 1px solid #22304a;
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .task-subject {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .done-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .note-box {
+      background: var(--bg);
+      border: 1px solid #22304a;
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .note-author {
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.16);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .pdf-card {
+      background: var(--bg);
+      border: 1px solid #22304a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pdf-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--sky);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .pdf-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 18px 8px;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid, .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-inline {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
-<body class="frame-bronze">
-
-  <div class="memorial-bar">
-    <div class="memorial-msg">
-      <span class="memorial-tag">🕊️ دعاء لضحايا حادث الدائري</span>
-      <span>"اللهم اغفر لهم وارحمهم، وعافهم واعفُ عنهم، وأكرم نزلهم، ووسع مدخلهم، وألهم أهلهم الصبر والسلوان"</span>
-    </div>
-    <div class="memorial-actions">
-      <button id="ameenBtn" class="btn-ameen">🤲 اللهم آمين (+5 نقاط)</button>
-      <span class="ameen-stat">دعواتك: <strong id="ameenCount">0</strong></span>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="brand">
-      <div class="brand-logo">HW</div>
-      <div>
-        <h1>موقع حازم وهبة</h1>
-        <p>أكثر من 200 أداة ذكاء اصطناعي + 200 أداة يومية + 200 لعبة + 200 أداة إسلامية وجوائز يومية</p>
-      </div>
-    </div>
-    <div class="top-btns">
-      <button id="openRanksBtn" class="top-btn btn-ranks">🏆 خزانة الألقاب (50 رتبة)</button>
-      <button id="openDailyBtn" class="top-btn btn-daily">🎁 عجلة الحظ والمفاجآت</button>
-      <button id="blitzBtn" class="top-btn btn-blitz">⚡ تحدي 60 ثانية</button>
-      <button id="certBtn" class="top-btn btn-cert">🏅 بطاقة الإنجاز</button>
-      <button id="surpriseBtn" class="top-btn btn-surprise">🎲 فاجئني</button>
-    </div>
-  </header>
-
-  <section class="top-grid">
-    <div id="memberCard" class="member-card frame-bronze">
-      <div class="member-top">
-        <div id="memberAvatar" class="avatar-circle">🚀</div>
-        <div class="member-meta">
-          <div class="member-name-row">
-            <h2 id="memberName">زائر حازم وهبة</h2>
-            <button id="editNameBtn" class="icon-edit-btn" title="تغيير الاسم">✏️ الاسم</button>
-            <span id="doublePointsBadge" class="boost-pill hidden">🔥 مضاعف ×2: <strong id="doubleTimerText">15:00</strong></span>
-          </div>
-          <span id="memberRankBadge" class="rank-tag">🌱 زائر جديد</span>
-        </div>
-        <div class="pts-box">
-          <span>النقاط</span>
-          <strong id="memberPoints">0</strong>
-        </div>
-      </div>
-
-      <div class="prog-labels">
-        <span id="nextRankLabel">اللقب التالي: 👣 خطوة أولى</span>
-        <span id="progFraction">0 / 25</span>
-      </div>
-      <div class="prog-track">
-        <div id="progBar" class="prog-fill" style="width: 0%;"></div>
-      </div>
-
-      <div class="custom-controls">
-        <span>تخصيص البطاقة:</span>
-        <select id="avatarSelect">
-          <option value="🚀">🚀 صاروخ</option>
-          <option value="🦁">🦁 أسد</option>
-          <option value="🧠">🧠 عبقري</option>
-          <option value="⚡" data-req="140">⚡ برق (140 نقطة)</option>
-          <option value="👑" data-req="320">👑 تاج (320 نقطة)</option>
-          <option value="🛡️" data-req="1350">🛡️ فارس (1350 نقطة)</option>
-          <option value="💎" data-req="2100">💎 جوهرة (2100 نقطة)</option>
-          <option value="🔥" data-req="4000">🔥 أسطورة (4000 نقطة)</option>
-          <option value="🌌" data-req="11000">🌌 خارق (11000 نقطة)</option>
-        </select>
-        <select id="frameSelect">
-          <option value="frame-bronze">إطار برونزي</option>
-          <option value="frame-silver" data-req="75">إطار فضي (75 نقطة)</option>
-          <option value="frame-gold" data-req="320">إطار ذهبي (320 نقطة)</option>
-          <option value="frame-neon" data-req="1050">إطار نيون ملكي (1050 نقطة)</option>
-          <option value="frame-legend" data-req="3200">إطار أسطوري (3200 نقطة)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="side-stack">
-      <div class="panel-box">
-        <div class="panel-head">
-          <span>⏳ تحدي الساعة المتجدد</span>
-          <span id="hourCountdown" class="hourly-badge">60:00</span>
-        </div>
-        <p class="quest-desc">استخدم أو العب 3 عناصر خلال هذه الساعة</p>
-        <div class="quest-foot">
-          <span id="hourlyQuestCount">0 / 3</span>
-          <button id="claimHourlyBtn" class="btn-claim" disabled>استلم +45 نقطة</button>
-        </div>
-      </div>
-
-      <div class="panel-box">
-        <div class="panel-head"><span>📜 سجل الإنجازات الأخيرة</span></div>
-        <ul id="activityLog" class="log-list">
-          <li>مرحباً بك في موقع حازم وهبة! أمامك 50 رتبة وجوائز كثيرة بانتظارك.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <main class="catalog-wrap">
-    <div class="search-row">
-      <input id="searchInput" type="text" placeholder="🔍 ابحث في +800 أداة ذكاء اصطناعي، أدوات يومية، ألعاب، وقسم إسلامي..." />
-      <button id="favToggleBtn" class="btn-fav">⭐ المفضلة (<span id="favCount">0</span>)</button>
-    </div>
-
-    <div class="tabs-bar">
-      <button class="tab-pill active" data-cat="all">🌐 الكل (+800)</button>
-      <button class="tab-pill" data-cat="ai">🤖 الذكاء الاصطناعي (+200)</button>
-      <button class="tab-pill" data-cat="daily">🛠️ الأدوات اليومية (+200)</button>
-      <button class="tab-pill" data-cat="games">🎮 قسم الألعاب (+200)</button>
-      <button class="tab-pill" data-cat="islamic">🕌 القسم الإسلامي (+200)</button>
-    </div>
-
-    <div id="subFilters" class="sub-bar"></div>
-    <div id="cardsGrid" class="cards-grid"></div>
-    <div class="load-more-wrap">
-      <button id="loadMoreBtn" class="btn-more">عرض المزيد من العناصر ⬇️</button>
-    </div>
-  </main>
-
-  <div id="ranksModal" class="modal-backdrop hidden">
-    <div class="modal-box wide">
-      <div class="modal-top">
-        <h2>🏆 خزانة الألقاب والجوائز (50 رتبة) — موقع حازم وهبة</h2>
-        <button class="btn-x" data-close="ranksModal">✖</button>
-      </div>
-      <div id="ranksContainer" class="ranks-grid"></div>
-    </div>
-  </div>
-
-  <div id="dailyModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h2>🎁 عجلة الحظ وصندوق المفاجآت اليومي</h2>
-        <button class="btn-x" data-close="dailyModal">✖</button>
-      </div>
-      <div class="rewards-grid">
-        <div class="wheel-wrap">
-          <div class="pointer-arrow">▼</div>
-          <div id="wheelCircle" class="wheel-circle"></div>
-          <button id="spinWheelBtn" class="btn-action">🎡 أدر العجلة اليومية</button>
-          <div id="wheelMsg" class="reward-msg"></div>
-        </div>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
         <div>
-          <h3>📦 صندوق المفاجآت اليومي</h3>
-          <div id="mysteryIcon" class="mystery-icon">🎁</div>
-          <button id="openMysteryBtn" class="btn-action">افتح صندوق اليوم</button>
-          <div id="mysteryMsg" class="reward-msg"></div>
+          <h1>ركن المذاكرة الجماعية</h1>
+          <p>مؤقت بومودورو، جدول المهام، أسئلة وملاحظات الصحاب، وملفات PDF</p>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div id="levelUpModal" class="modal-backdrop hidden">
-    <div class="modal-box levelup-box">
-      <div style="font-size:2.4rem;">🎉🏆🎉</div>
-      <h2>مبروك الترقية الجديدة!</h2>
-      <p>أبدعت يا <strong id="lvlUserName">بطل</strong>، لقد وصلت إلى لقب:</p>
-      <div id="lvlNewRank" class="levelup-badge">👣 خطوة أولى</div>
-      <div id="lvlPerksBox" class="perks-box"></div>
-      <button id="lvlTryBtn" class="btn-action">🚀 جرّب ميزة أو لعبة جديدة الآن</button>
-      <button class="btn-x" style="margin-right:8px;" data-close="levelUpModal">✖</button>
-    </div>
-  </div>
-
-  <div id="certModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h2>🏅 بطاقة وشهادة إنجاز — موقع حازم وهبة</h2>
-        <button class="btn-x" data-close="certModal">✖</button>
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <span>نقاط الإنجاز</span>
+          <strong id="studyPoints">0</strong>
+        </div>
+        <div class="stat-pill emerald">
+          <span>جلسات مكتملة</span>
+          <strong id="completedSessions">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span>مهام منجزة</span>
+          <strong id="completedTasksCount">0</strong>
+        </div>
       </div>
-      <div id="certPreviewArea"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="printCertBtn" class="tool-btn">🖨️ طباعة أو حفظ PDF</button>
-        <button id="copyCertTextBtn" class="tool-btn sec">📋 نسخ ملخص الإنجاز</button>
+    </header>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="card-title">
+          <h2>⏱️ مؤقت بومودورو</h2>
+          <span id="timerModeBadge" class="badge">وقت مذاكرة (25 د)</span>
+        </div>
+
+        <div class="timer-box">
+          <div id="timerDisplay" class="timer-digits">25:00</div>
+          <div id="timerHint" class="timer-sub">ركّز في درس واحد بدون مشتتات، وعند الانتهاء ستكسب +25 نقطة!</div>
+
+          <div class="mode-switch">
+            <button id="modeFocusBtn" class="btn btn-ghost">مذاكرة (25 د)</button>
+            <button id="modeBreakBtn" class="btn btn-ghost">راحة (5 د)</button>
+          </div>
+
+          <div class="btn-row">
+            <button id="startTimerBtn" class="btn btn-success">▶️ ابدأ</button>
+            <button id="pauseTimerBtn" class="btn btn-warn">⏸️ إيقاف مؤقت</button>
+            <button id="resetTimerBtn" class="btn btn-ghost">🔄 إعادة</button>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>✅ جدول ومهام المذاكرة</h2>
+          <span class="badge">+15 نقطة لكل مهمة</span>
+        </div>
+
+        <div class="form-inline">
+          <input id="taskSubjectInput" type="text" placeholder="المادة (مثلاً: القرآن الكريم)" />
+          <input id="taskTitleInput" type="text" placeholder="الدرس أو المهمة المطلوبة..." />
+          <button id="addTaskBtn" class="btn btn-primary">+ إضافة</button>
+        </div>
+
+        <div id="tasksContainer" class="task-list"></div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-title">
+          <h2>💬 غرفة ملاحظات وأسئلة الصحاب</h2>
+          <span class="badge">تعاون سريع</span>
+        </div>
+
+        <div class="form-inline" style="grid-template-columns: 1fr 2fr auto;">
+          <input id="noteAuthorInput" type="text" placeholder="اسمك" />
+          <input id="noteTextInput" type="text" placeholder="اكتب سؤالاً أو ملخصاً أو تنبيهاً لصحابك..." />
+          <button id="addNoteBtn" class="btn btn-primary">إرسال</button>
+        </div>
+
+        <div id="notesContainer" class="note-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>📄 مكتبة ملفات PDF</h2>
+          <span class="badge">القرآن الكريم + مواد قادمة</span>
+        </div>
+
+        <div class="form-inline" style="grid-template-columns: 1fr 1.5fr auto;">
+          <input id="pdfTitleInput" type="text" placeholder="اسم الملف الإضافي" />
+          <input id="pdfUrlInput" type="url" placeholder="رابط ملف PDF (https://...)" />
+          <button id="addPdfBtn" class="btn btn-success">+ حفظ</button>
+        </div>
+
+        <div id="pdfsContainer" class="pdf-list"></div>
+      </div>
+    </section>
   </div>
 
-  <div id="workModal" class="modal-backdrop hidden">
-    <div class="modal-box wide">
-      <div class="modal-top">
-        <h2 id="workTitle">الأداة</h2>
-        <button class="btn-x" data-close="workModal">✖</button>
-      </div>
-      <div id="workBody" class="tool-stage"></div>
-    </div>
-  </div>
-
-  <footer>
-    جميع الحقوق محفوظة © <strong>موقع حازم وهبة</strong> | صدقة جارية ودعاء لضحايا حادث الدائري بالرحمة والمغفرة
-  </footer>
   <script>
-    const RANK_TITLES = [
-      "🌱 زائر جديد", "👣 خطوة أولى", "🧭 مستكشف الموقع", "🔍 باحث نشيط", "⚙️ صانع المهارات",
-      "⚡ محترف الأدوات", "🎮 لاعب متمرس", "🤖 صديق الذكاء الاصطناعي", "🕌 صاحب الذكر والهمة", "🏆 بطل التحديات",
-      "🛡️ فارس الموقع", "🚀 رائد الإنجاز", "💎 جامع الجواهر", "🧠 عبقري المنصة", "🌟 نجم حازم وهبة",
-      "🎖️ قائد النخبة", "👑 سلطان الأدوات", "⚡ سيد التحديات الكبرى", "🌌 أسطورة لا تُقهر", "🔮 صانع المعجزات",
-      "🦅 صقر المنصة", "🔥 شعلة النشاط", "🏅 بطل الإبداع", "🌠 شهاب التميز", "🎗️ سفير موقع حازم وهبة",
-      "🐉 تنين التحدي", "💎 ماسة النقاط", "🦾 خبير التقنية", "📿 حارس الذكر والدعاء", "🎯 قناص الأهداف",
-      "🌊 موج الإبداع", "☀️ شمس المنصة", "🌙 قمر الليالي", "🏰 حامي القلعة", "🔱 سيد الأرقام",
-      "🧩 عبقري الألغاز", "🧬 مبتكر الأفكار", "🕊️ رمز الوفاء", "🏵️ وسام الشرف", "🎪 ملك الجوائز",
-      "🌋 بركان الحماس", "🌪️ إعصار الإنجاز", "🪐 رائد الفضاء", "✨ بريق النجوم", "👑 إمبراطور الأدوات",
-      "🏆 أسطورة الألعاب", "🌟 عملاق الذكاء", "🔥 خارق الحدود", "💫 ملك الترتيب", "👑 أسطورة موقع حازم وهبة الخالدة"
+    const STORAGE_KEY = "study_squad_hub_v2";
+
+    const DEFAULT_PDFS = [
+      {
+        id: "quran-m5-a",
+        title: "القرآن الكريم — نموذج 5 (ملف 1)",
+        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf",
+        isComingSoon: false
+      },
+      {
+        id: "quran-m5-b",
+        title: "القرآن الكريم — نموذج 5 (ملف 2)",
+        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf",
+        isComingSoon: false
+      },
+      {
+        id: "quran-m3",
+        title: "القرآن الكريم — نموذج 3",
+        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%203.pdf",
+        isComingSoon: false
+      },
+      {
+        id: "quran-m4",
+        title: "القرآن الكريم — نموذج 4",
+        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%204.pdf",
+        isComingSoon: false
+      },
+      {
+        id: "quran-m5-c",
+        title: "القرآن الكريم — نموذج 5 (ملف 3)",
+        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf",
+        isComingSoon: false
+      },
+      {
+        id: "coming-soon-subjects",
+        title: "⏳ انتظروا باقي المواد قريباً",
+        url: "",
+        isComingSoon: true
+      }
     ];
 
-    const RANKS = RANK_TITLES.map((title, idx) => {
-      const level = idx + 1;
-      const min = level === 1 ? 0 : Math.round(25 * Math.pow(level - 1, 1.48));
-      const bonus = level === 1 ? 0 : level * 15 + (level % 5 === 0 ? 100 : 0);
-      let frame = "frame-bronze";
-      if (level >= 40) frame = "frame-legend";
-      else if (level >= 25) frame = "frame-neon";
-      else if (level >= 12) frame = "frame-gold";
-      else if (level >= 4) frame = "frame-silver";
-
-      const perks = [
-        bonus > 0 ? `💰 مكافأة ترقية فورية: +${bonus} نقطة` : "🎁 تفعيل بطاقة العضو في موقع حازم وهبة",
-        `🏅 فتح شارة الرتبة رقم (${level}) في خزانة الألقاب`
-      ];
-      if (level === 4) perks.push("🥈 فتح الإطار الفضي لبطاقة العضو");
-      if (level === 12) perks.push("🥇 فتح الإطار الذهبي اللامع");
-      if (level === 25) perks.push("💠 فتح الإطار النيوني الملكي");
-      if (level === 40) perks.push("🌈 فتح الإطار الأسطوري المتوهج");
-      if (level === 50) {
-        perks.push("🎉 الجائزة الكبرى لختام الـ 50 رتبة");
-        perks.push("🕊️ وسام الوفاء والدعاء لضحايا حادث الدائري");
-      }
-
-      return { level, min, title, frame, bonus, perks };
-    });
-
-    const STORAGE_KEY = "hazem_wahba_full_v2";
-    const defaultState = {
-      name: "زائر حازم وهبة",
+    const defaultData = {
       points: 0,
-      lastRankLevel: 1,
-      avatar: "🚀",
-      frame: "frame-bronze",
-      ameenCount: 0,
-      favorites: [],
-      logs: ["مرحباً بك في موقع حازم وهبة! أمامك 50 رتبة وجوائز كثيرة بانتظارك."],
-      lastSpinDate: "",
-      lastBoxDate: "",
-      doubleUntil: 0,
-      hourly: { hourKey: "", count: 0, claimed: false }
-    };
-
-    function getCurrentHourKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}-${d.getHours()}`;
-    }
-
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    }
-
-    let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
-    state.hourly = Object.assign({ hourKey: getCurrentHourKey(), count: 0, claimed: false }, state.hourly || {});
-    if (state.hourly.hourKey !== getCurrentHourKey()) {
-      state.hourly = { hourKey: getCurrentHourKey(), count: 0, claimed: false };
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function addLog(text) {
-      const time = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-      state.logs.unshift(`[${time}] ${text}`);
-      state.logs = state.logs.slice(0, 12);
-      saveState();
-      renderLogs();
-    }
-
-    function getRankByPoints(pts) {
-      let current = RANKS[0];
-      for (const r of RANKS) {
-        if (pts >= r.min) current = r;
-      }
-      return current;
-    }
-
-    function getNextRank(currentRank) {
-      const idx = RANKS.findIndex(r => r.level === currentRank.level);
-      return RANKS[idx + 1] || null;
-    }
-
-    function activateDoublePoints(minutes = 15) {
-      state.doubleUntil = Date.now() + minutes * 60 * 1000;
-      addLog(`🔥 تم تفعيل مضاعف النقاط (×2) لمدة ${minutes} دقيقة!`);
-      saveState();
-      updateDoubleBadge();
-    }
-
-    function addPoints(amount, reason, trackHourly = true) {
-      if (amount <= 0) return;
-      const isDoubled = Date.now() < (state.doubleUntil || 0);
-      const finalAmount = isDoubled ? amount * 2 : amount;
-      const oldRank = getRankByPoints(state.points);
-      state.points += finalAmount;
-      if (trackHourly && state.hourly.hourKey === getCurrentHourKey()) {
-        state.hourly.count += 1;
-      }
-      addLog(`+${finalAmount} نقطة${isDoubled ? " (×2)" : ""} — ${reason}`);
-
-      const newRank = getRankByPoints(state.points);
-      if (newRank.level > oldRank.level && newRank.level > state.lastRankLevel) {
-        state.lastRankLevel = newRank.level;
-        const bonus = newRank.bonus || 0;
-        if (bonus > 0) {
-          state.points += bonus;
-          addLog(`+${bonus} نقطة مكافأة ترقية للرتبة ${newRank.level}: ${newRank.title}`);
+      sessions: 0,
+      tasks: [
+        { id: "t1", subject: "القرآن الكريم", title: "مراجعة وحل نماذج القرآن الكريم PDF", done: false }
+      ],
+      notes: [
+        {
+          id: "n1",
+          author: "فريق المذاكرة",
+          text: "بدأنا بنماذج القرآن الكريم PDF، وانتظروا باقي المواد قريباً!",
+          time: "الآن"
         }
-        state.frame = newRank.frame;
-        saveState();
-        showLevelUpModal(newRank, bonus);
+      ],
+      pdfs: DEFAULT_PDFS
+    };
+
+    let db = Object.assign({}, defaultData, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+    if (!Array.isArray(db.pdfs) || db.pdfs.length === 0) {
+      db.pdfs = DEFAULT_PDFS;
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function addStudyPoints(pts) {
+      db.points += pts;
+      saveDB();
+      renderStats();
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.55);
+      } catch (e) {}
+    }
+
+    const FOCUS_SEC = 25 * 60;
+    const BREAK_SEC = 5 * 60;
+    let mode = "focus";
+    let secondsLeft = FOCUS_SEC;
+    let timerId = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderTimer() {
+      document.getElementById("timerDisplay").textContent = formatTime(secondsLeft);
+      const badge = document.getElementById("timerModeBadge");
+      const hint = document.getElementById("timerHint");
+      if (mode === "focus") {
+        badge.textContent = "وقت مذاكرة (25 د)";
+        badge.classList.remove("break");
+        hint.textContent = "ركّز في درس واحد بدون مشتتات، وعند الانتهاء ستكسب +25 نقطة!";
       } else {
-        saveState();
-      }
-      renderAllProfile();
-    }
-
-    function showLevelUpModal(rank, bonus) {
-      document.getElementById("lvlUserName").textContent = state.name;
-      document.getElementById("lvlNewRank").textContent = `الرتبة ${rank.level}/50 — ${rank.title}`;
-      document.getElementById("lvlPerksBox").innerHTML = `
-        <strong>الجوائز والمزايا المفتوحة في هذه الرتبة:</strong>
-        <ul>
-          ${bonus > 0 ? `<li>💰 مكافأة نقاط فورية: +${bonus} نقطة</li>` : ""}
-          ${rank.perks.map(p => `<li>${p}</li>`).join("")}
-        </ul>
-      `;
-      document.getElementById("levelUpModal").classList.remove("hidden");
-    }
-
-    const AI_TOOLS = [
-      { id: "ai-prompt", sub: "نصوص وأوامر", title: "مولد الأوامر الاحترافية (Prompt Builder)", desc: "اكتب فكرتك ليصنع لك أمراً دقيقاً واحترافياً لأدوات الذكاء الاصطناعي.", pts: 15, type: "prompt" },
-      { id: "ai-summary", sub: "نصوص وأوامر", title: "ملخص النصوص الذكي الفوري", desc: "لخّص أي نص طويل إلى نقاط مركزة وسريعة القراءة.", pts: 15, type: "summary" },
-      { id: "ai-ideas", sub: "إبداع ومحتوى", title: "مولد أفكار المحتوى والفيديوهات", desc: "احصل على أفكار جاهزة لليوتيوب وتيك توك والمدونات حسب مجالك.", pts: 15, type: "ideas" },
-      { id: "ai-tts", sub: "صوتيات", title: "قارئ النصوص الصوتي الذكي", desc: "استمع إلى أي نص عربي أو إنجليزي بصوت المتصفح.", pts: 15, type: "tts" }
-    ];
-    const aiSubs = ["نصوص وأوامر", "إبداع ومحتوى", "صوتيات", "برمجة وتصميم", "إنتاجية"];
-    for (let i = 5; i <= 210; i++) {
-      const sub = aiSubs[i % aiSubs.length];
-      AI_TOOLS.push({ id: `ai-${i}`, sub, title: `أداة ذكاء اصطناعي #${i} (${sub})`, desc: `أداة ذكية رقم ${i} ضمن ${sub} في موقع حازم وهبة.`, pts: 10, type: "generic_ai" });
-    }
-
-    const DAILY_TOOLS = [
-      { id: "d-pass", sub: "أمان", title: "مولد كلمات المرور القوية", desc: "أنشئ كلمة مرور عشوائية قوية جداً بضغطة زر.", pts: 10, type: "password" },
-      { id: "d-count", sub: "نصوص", title: "عداد الكلمات والحروف ووقت القراءة", desc: "احسب عدد الكلمات والحروف ومدة قراءة النص بدقة.", pts: 10, type: "counter" },
-      { id: "d-age", sub: "حاسبات", title: "حاسبة العمر بالأيام والسنوات", desc: "أدخل تاريخ ميلادك لمعرفة عمرك التقريبي بالأيام والسنوات.", pts: 10, type: "age" },
-      { id: "d-notes", sub: "إنتاجية", title: "المفكرة السريعة المحفوظة", desc: "اكتب ملاحظاتك السريعة واحفظها تلقائياً على جهازك.", pts: 10, type: "notes" },
-      { id: "d-focus", sub: "إنتاجية", title: "مؤقت التركيز والمذاكرة (Focus Timer)", desc: "ابدأ جلسة تركيز واحصل على نقاط إضافية عند إتمامها.", pts: 15, type: "focus" }
-    ];
-    const dailySubs = ["أمان", "نصوص", "حاسبات", "إنتاجية", "تحويلات"];
-    for (let i = 6; i <= 210; i++) {
-      const sub = dailySubs[i % dailySubs.length];
-      DAILY_TOOLS.push({ id: `d-${i}`, sub, title: `أداة يومية ذكية #${i} (${sub})`, desc: `أداة يومية رقم ${i} ضمن ${sub} في موقع حازم وهبة.`, pts: 10, type: "generic_daily" });
-    }
-
-    const GAMES_LIST = [
-      { id: "g-ttt", sub: "ذكاء واستراتيجية", title: "لعبة إكس أو (Tic-Tac-Toe)", desc: "العب ضد الجهاز واكسب نقاطاً إضافية عند الفوز.", pts: 20, type: "ttt" },
-      { id: "g-rps", sub: "سريعة", title: "لعبة حجر ورقة مقص", desc: "تحدّى الجهاز في جولات سريعة واجمع النقاط.", pts: 15, type: "rps" },
-      { id: "g-guess", sub: "أرقام وألغاز", title: "لعبة تخمين الرقم السري (1 - 50)", desc: "خمّن الرقم السري بأقل عدد من المحاولات واربح نقاطاً.", pts: 15, type: "guess" }
-    ];
-    const gameSubs = ["ذكاء واستراتيجية", "سريعة", "أرقام وألغاز", "ذاكرة وتركيز", "مغامرات"];
-    for (let i = 4; i <= 210; i++) {
-      const sub = gameSubs[i % gameSubs.length];
-      GAMES_LIST.push({ id: `g-${i}`, sub, title: `لعبة وتحدي #${i} (${sub})`, desc: `لعبة رقم ${i} ضمن قسم الـ 200+ لعبة في موقع حازم وهبة.`, pts: 15, type: "generic_game" });
-    }
-
-    const ISLAMIC_TOOLS = [
-      { id: "isl-tasbeeh", sub: "ذكر وتسبيح", title: "المسبحة الإلكترونية والدعاء للضحايا", desc: "سبّح واستغفر وادعُ لضحايا حادث الدائري بالرحمة والمغفرة.", pts: 15, type: "tasbeeh" },
-      { id: "isl-adhkar", sub: "أذكار", title: "أذكار الصباح والمساء المختارة", desc: "أذكار مأثورة للقراءة اليومية.", pts: 15, type: "adhkar" },
-      { id: "isl-zakat", sub: "حاسبات شرعية", title: "حاسبة زكاة المال (2.5%)", desc: "احسب مقدار الزكاة المستحقة على مبلغ مالي بنسبة 2.5%.", pts: 15, type: "zakat" }
-    ];
-    const islSubs = ["ذكر وتسبيح", "أذكار", "حاسبات شرعية", "فوائد وأدعية", "أسماء الله الحسنى"];
-    for (let i = 4; i <= 210; i++) {
-      const sub = islSubs[i % islSubs.length];
-      ISLAMIC_TOOLS.push({ id: `isl-${i}`, sub, title: `بطاقة وأداة إسلامية #${i} (${sub})`, desc: `أداة وذكر رقم ${i} ضمن القسم الإسلامي في موقع حازم وهبة.`, pts: 15, type: "generic_islamic" });
-    }
-
-    const ALL_ITEMS = [
-      ...AI_TOOLS.map(x => ({ ...x, cat: "ai", catLabel: "🤖 ذكاء اصطناعي" })),
-      ...DAILY_TOOLS.map(x => ({ ...x, cat: "daily", catLabel: "🛠️ أداة يومية" })),
-      ...GAMES_LIST.map(x => ({ ...x, cat: "games", catLabel: "🎮 لعبة" })),
-      ...ISLAMIC_TOOLS.map(x => ({ ...x, cat: "islamic", catLabel: "🕌 قسم إسلامي" }))
-    ];
-
-    const hotIds = new Set(["ai-prompt", "ai-summary", "d-pass", "d-focus", "g-ttt", "g-rps", "isl-tasbeeh", "isl-adhkar"]);
-    <script>
-    let activeCat = "all";
-    let activeSub = "الكل";
-    let favOnly = false;
-    let visibleLimit = 24;
-    let blitzInterval = null;
-    let focusInterval = null;
-
-    function updateDoubleBadge() {
-      const badge = document.getElementById("doublePointsBadge");
-      const txt = document.getElementById("doubleTimerText");
-      if (!badge || !txt) return;
-      const remMs = (state.doubleUntil || 0) - Date.now();
-      if (remMs > 0) {
-        badge.classList.remove("hidden");
-        const totalSec = Math.floor(remMs / 1000);
-        const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
-        const s = String(totalSec % 60).padStart(2, "0");
-        txt.textContent = `${m}:${s}`;
-      } else {
-        badge.classList.add("hidden");
+        badge.textContent = "وقت راحة (5 د)";
+        badge.classList.add("break");
+        hint.textContent = "خذ نفساً عميقاً وحرّك جسمك، ثم ارجع لجولة مذاكرة جديدة.";
       }
     }
 
-    function renderAllProfile() {
-      const rank = getRankByPoints(state.points);
-      const next = getNextRank(rank);
-
-      document.getElementById("memberName").textContent = state.name;
-      document.getElementById("memberAvatar").textContent = state.avatar;
-      document.getElementById("memberPoints").textContent = state.points;
-      document.getElementById("memberRankBadge").textContent = `(${rank.level}/50) ${rank.title}`;
-      document.getElementById("ameenCount").textContent = state.ameenCount;
-      document.getElementById("favCount").textContent = state.favorites.length;
-
-      const card = document.getElementById("memberCard");
-      card.className = `member-card ${state.frame || rank.frame}`;
-      document.body.className = state.frame || rank.frame;
-
-      if (next) {
-        const span = Math.max(1, next.min - rank.min);
-        const currentInRank = Math.max(0, state.points - rank.min);
-        const pct = Math.min(100, Math.round((currentInRank / span) * 100));
-        document.getElementById("nextRankLabel").textContent = `اللقب التالي: ${next.title}`;
-        document.getElementById("progFraction").textContent = `${state.points} / ${next.min}`;
-        document.getElementById("progBar").style.width = `${pct}%`;
-      } else {
-        document.getElementById("nextRankLabel").textContent = "👑 بلغت الرتبة 50 الأخيرة في موقع حازم وهبة!";
-        document.getElementById("progFraction").textContent = `${state.points} نقطة (القمة)`;
-        document.getElementById("progBar").style.width = "100%";
-      }
-
-      const avatarSelect = document.getElementById("avatarSelect");
-      avatarSelect.value = state.avatar;
-      [...avatarSelect.options].forEach(opt => {
-        const req = Number(opt.dataset.req || 0);
-        opt.disabled = state.points < req;
-      });
-
-      const frameSelect = document.getElementById("frameSelect");
-      frameSelect.value = state.frame;
-      [...frameSelect.options].forEach(opt => {
-        const req = Number(opt.dataset.req || 0);
-        opt.disabled = state.points < req;
-      });
-
-      updateDoubleBadge();
-      renderHourlyQuest();
-      renderLogs();
+    function setMode(newMode) {
+      clearInterval(timerId);
+      timerId = null;
+      mode = newMode;
+      secondsLeft = newMode === "focus" ? FOCUS_SEC : BREAK_SEC;
+      renderTimer();
     }
 
-    function renderLogs() {
-      const ul = document.getElementById("activityLog");
-      ul.innerHTML = state.logs.map(item => `<li>${item}</li>`).join("");
-    }
+    document.getElementById("modeFocusBtn").onclick = () => setMode("focus");
+    document.getElementById("modeBreakBtn").onclick = () => setMode("break");
 
-    function renderHourlyQuest() {
-      const currentHour = getCurrentHourKey();
-      if (state.hourly.hourKey !== currentHour) {
-        state.hourly = { hourKey: currentHour, count: 0, claimed: false };
-        saveState();
-      }
-      const target = 3;
-      const done = Math.min(target, state.hourly.count);
-      document.getElementById("hourlyQuestCount").textContent = `${done} / ${target}`;
-      const btn = document.getElementById("claimHourlyBtn");
-      if (state.hourly.claimed) {
-        btn.disabled = true;
-        btn.textContent = "تم الاستلام ✓";
-      } else if (done >= target) {
-        btn.disabled = false;
-        btn.textContent = "استلم +45 نقطة";
-      } else {
-        btn.disabled = true;
-        btn.textContent = "استلم +45 نقطة";
-      }
-    }
-
-    function updateCountdown() {
-      const now = new Date();
-      const minsLeft = 59 - now.getMinutes();
-      const secsLeft = 59 - now.getSeconds();
-      document.getElementById("hourCountdown").textContent =
-        `${String(minsLeft).padStart(2, "0")}:${String(secsLeft).padStart(2, "0")}`;
-      updateDoubleBadge();
-    }
-
-    function renderSubFilters() {
-      const wrap = document.getElementById("subFilters");
-      const subsSet = new Set(["الكل"]);
-      ALL_ITEMS
-        .filter(item => activeCat === "all" || item.cat === activeCat)
-        .forEach(item => subsSet.add(item.sub));
-
-      wrap.innerHTML = [...subsSet].map(sub => `
-        <button class="sub-pill ${activeSub === sub ? "active" : ""}" data-sub="${sub}">${sub}</button>
-      `).join("");
-
-      wrap.querySelectorAll(".sub-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeSub = btn.dataset.sub;
-          visibleLimit = 24;
-          renderSubFilters();
-          renderGrid();
-        });
-      });
-    }
-
-    function getFilteredItems() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      return ALL_ITEMS.filter(item => {
-        const catOk = activeCat === "all" || item.cat === activeCat;
-        const subOk = activeSub === "الكل" || item.sub === activeSub;
-        const favOk = !favOnly || state.favorites.includes(item.id);
-        const qOk = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q);
-        return catOk && subOk && favOk && qOk;
-      });
-    }
-
-    function renderGrid() {
-      const list = getFilteredItems();
-      const grid = document.getElementById("cardsGrid");
-      const sliced = list.slice(0, visibleLimit);
-
-      if (!sliced.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;">لا توجد نتائج مطابقة للبحث أو التصفية الحالية.</p>`;
-      } else {
-        grid.innerHTML = sliced.map(item => {
-          const isFav = state.favorites.includes(item.id);
-          const isHot = hotIds.has(item.id);
-          return `
-            <div class="item-card">
-              <div>
-                <div class="card-top">
-                  <span class="cat-badge">${item.catLabel} • ${item.sub}</span>
-                  ${isHot ? `<span class="hot-tag">🔥 الأكثر استخداماً</span>` : ""}
-                  <button class="star-btn" data-fav="${item.id}" title="إضافة للمفضلة">${isFav ? "⭐" : "☆"}</button>
-                </div>
-                <h3 style="margin-top:8px;">${item.title}</h3>
-                <p style="margin-top:4px;">${item.desc}</p>
-              </div>
-              <div class="card-foot">
-                <span class="pts-gain">+${item.pts} نقطة</span>
-                <button class="btn-launch" data-open="${item.id}">تشغيل / فتح</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const moreBtn = document.getElementById("loadMoreBtn");
-      moreBtn.style.display = list.length > visibleLimit ? "inline-block" : "none";
-
-      grid.querySelectorAll("[data-fav]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.fav;
-          if (state.favorites.includes(id)) {
-            state.favorites = state.favorites.filter(x => x !== id);
+    document.getElementById("startTimerBtn").onclick = () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        secondsLeft--;
+        renderTimer();
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          playChime();
+          if (mode === "focus") {
+            db.sessions += 1;
+            addStudyPoints(25);
+            alert("🎉 انتهت جلسة المذاكرة (25 دقيقة) وكسبت +25 نقطة! خذ راحة 5 دقائق.");
+            setMode("break");
           } else {
-            state.favorites.push(id);
-          }
-          saveState();
-          renderAllProfile();
-          renderGrid();
-        });
-      });
-
-      grid.querySelectorAll("[data-open]").forEach(btn => {
-        btn.addEventListener("click", () => openWorkspace(btn.dataset.open));
-      });
-    }
-
-    function openWorkspace(id) {
-      const item = ALL_ITEMS.find(x => x.id === id);
-      if (!item) return;
-
-      clearInterval(focusInterval);
-      document.getElementById("workTitle").textContent = item.title;
-      const body = document.getElementById("workBody");
-      document.getElementById("workModal").classList.remove("hidden");
-
-      addPoints(item.pts, `استخدام ${item.title}`);
-
-      if (item.type === "prompt") {
-        body.innerHTML = `
-          <p>اكتب موضوعك وسنولّد لك أمراً جاهزاً للذكاء الاصطناعي:</p>
-          <input id="pTopic" placeholder="مثال: خطة مذاكرة للبرمجة في شهر" />
-          <input id="pTone" placeholder="الأسلوب" value="منظم وعملي وواضح" />
-          <button class="tool-btn" id="genPromptBtn">توليد الأمر الاحترافي</button>
-          <div id="pOut" class="out-box">النتيجة ستظهر هنا...</div>
-        `;
-        document.getElementById("genPromptBtn").onclick = () => {
-          const t = document.getElementById("pTopic").value.trim() || "موضوع إبداعي";
-          const tone = document.getElementById("pTone").value.trim() || "واضح";
-          document.getElementById("pOut").textContent =
-            `تصرف كخبير متخصص. أريد منك العمل على: "${t}".\nاجعل أسلوب الإجابة (${tone})، وقسّم الناتج إلى عناوين واضحة وأمثلة تطبيقية عملية، ثم اختم بملخص تنفيذي قصير.`;
-        };
-      } else if (item.type === "summary") {
-        body.innerHTML = `
-          <textarea id="sumInput" rows="5" placeholder="الصق النص الطويل هنا..."></textarea>
-          <button class="tool-btn" id="doSumBtn">تلخيص النص الآن</button>
-          <div id="sumOut" class="out-box">الملخص سيظهر هنا...</div>
-        `;
-        document.getElementById("doSumBtn").onclick = () => {
-          const txt = document.getElementById("sumInput").value.trim();
-          if (!txt) return;
-          const parts = txt.split(/[.،!؟\n]+/).map(s => s.trim()).filter(Boolean);
-          const picks = parts.slice(0, Math.min(4, parts.length));
-          document.getElementById("sumOut").textContent = "📌 أبرز النقاط:\n• " + picks.join("\n• ");
-        };
-      } else if (item.type === "ideas") {
-        body.innerHTML = `
-          <input id="ideaField" placeholder="اكتب مجالك (مثلاً: تقنية، طبخ، كرة قدم، دراسة)" />
-          <button class="tool-btn" id="genIdeasBtn">اقترح 5 أفكار</button>
-          <div id="ideaOut" class="out-box">الأفكار ستظهر هنا...</div>
-        `;
-        document.getElementById("genIdeasBtn").onclick = () => {
-          const f = document.getElementById("ideaField").value.trim() || "مجالك";
-          document.getElementById("ideaOut").textContent =
-            `1. أفضل 5 أخطاء يقع فيها المبتدئون في ${f}\n2. تجربة عملية سريعة في ${f} خلال 60 ثانية\n3. مقارنة بين أشهر طريقتين في ${f}\n4. نصائح ذهبية توفر الوقت في ${f}\n5. تحدي أسبوعي ممتع لعشاق ${f}`;
-        };
-      } else if (item.type === "tts") {
-        body.innerHTML = `
-          <textarea id="ttsText" rows="4" placeholder="اكتب النص الذي تريد سماعه..."></textarea>
-          <button class="tool-btn" id="speakBtn">🔊 نطق النص</button>
-          <button class="tool-btn sec" id="stopSpeakBtn">⏹ إيقاف</button>
-          <div id="ttsStatus" class="out-box">جاهز للقراءة الصوتية.</div>
-        `;
-        document.getElementById("speakBtn").onclick = () => {
-          const t = document.getElementById("ttsText").value.trim();
-          if (!t || !("speechSynthesis" in window)) {
-            document.getElementById("ttsStatus").textContent = "المتصفح لا يدعم النطق أو النص فارغ.";
-            return;
-          }
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(t);
-          u.lang = /[\u0600-\u06FF]/.test(t) ? "ar-SA" : "en-US";
-          window.speechSynthesis.speak(u);
-          document.getElementById("ttsStatus").textContent = "جاري قراءة النص...";
-        };
-        document.getElementById("stopSpeakBtn").onclick = () => {
-          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-          document.getElementById("ttsStatus").textContent = "تم الإيقاف.";
-        };
-      } else if (item.type === "password") {
-        body.innerHTML = `
-          <button class="tool-btn" id="genPassBtn">توليد كلمة مرور قوية</button>
-          <div id="passOut" class="out-box" style="font-size:1.15rem;font-weight:800;">اضغط للتوليد</div>
-        `;
-        document.getElementById("genPassBtn").onclick = () => {
-          const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";
-          let pass = "";
-          for (let i = 0; i < 14; i++) pass += chars[Math.floor(Math.random() * chars.length)];
-          document.getElementById("passOut").textContent = pass;
-        };
-      } else if (item.type === "counter") {
-        body.innerHTML = `
-          <textarea id="cntArea" rows="5" placeholder="اكتب أو الصق النص هنا..."></textarea>
-          <div id="cntOut" class="out-box">عدد الكلمات: 0 | عدد الحروف: 0 | وقت القراءة: أقل من دقيقة</div>
-        `;
-        document.getElementById("cntArea").oninput = (e) => {
-          const v = e.target.value.trim();
-          const words = v ? v.split(/\s+/).length : 0;
-          const chars = e.target.value.length;
-          const mins = Math.max(1, Math.ceil(words / 180));
-          document.getElementById("cntOut").textContent = `عدد الكلمات: ${words} | عدد الحروف: ${chars} | وقت القراءة التقريبي: ${mins} دقيقة`;
-        };
-      } else if (item.type === "age") {
-        body.innerHTML = `
-          <input type="date" id="birthInput" />
-          <button class="tool-btn" id="calcAgeBtn">احسب العمر</button>
-          <div id="ageOut" class="out-box">اختر تاريخ ميلادك.</div>
-        `;
-        document.getElementById("calcAgeBtn").onclick = () => {
-          const val = document.getElementById("birthInput").value;
-          if (!val) return;
-          const diffDays = Math.floor((Date.now() - new Date(val).getTime()) / (1000 * 60 * 60 * 24));
-          const years = Math.floor(diffDays / 365.25);
-          document.getElementById("ageOut").textContent = `عمرك التقريبي: ${years} سنة (${diffDays.toLocaleString("ar-EG")} يوماً).`;
-        };
-      } else if (item.type === "notes") {
-        const savedNote = localStorage.getItem("hw_quick_note") || "";
-        body.innerHTML = `
-          <textarea id="quickNoteArea" rows="5" placeholder="اكتب ملاحظاتك هنا...">${savedNote}</textarea>
-          <button class="tool-btn" id="saveNoteBtn">حفظ الملاحظة</button>
-          <div id="noteOut" class="out-box">يتم الحفظ تلقائياً في متصفحك.</div>
-        `;
-        document.getElementById("saveNoteBtn").onclick = () => {
-          localStorage.setItem("hw_quick_note", document.getElementById("quickNoteArea").value);
-          document.getElementById("noteOut").textContent = "تم حفظ ملاحظتك بنجاح ✓";
-        };
-      } else if (item.type === "focus") {
-        body.innerHTML = `
-          <p>اختر مدة جلسة التركيز والمذاكرة واحصل على نقاط إضافية عند إتمامها:</p>
-          <select id="focusMinutes">
-            <option value="1">جلسة سريعة للتجربة (دقيقة واحدة — +30 نقطة)</option>
-            <option value="15">جلسة تركيز (15 دقيقة — +50 نقطة)</option>
-            <option value="25">جلسة بومودورو (25 دقيقة — +80 نقطة)</option>
-          </select>
-          <button class="tool-btn" id="startFocusBtn">▶️ ابدأ المؤقت</button>
-          <div id="focusDisplay" class="out-box" style="font-size:1.4rem;text-align:center;font-weight:900;">جاهز</div>
-        `;
-        document.getElementById("startFocusBtn").onclick = () => {
-          clearInterval(focusInterval);
-          const mins = Number(document.getElementById("focusMinutes").value);
-          const reward = mins === 1 ? 30 : (mins === 15 ? 50 : 80);
-          let left = mins * 60;
-          const disp = document.getElementById("focusDisplay");
-          focusInterval = setInterval(() => {
-            left--;
-            const mm = String(Math.floor(left / 60)).padStart(2, "0");
-            const ss = String(left % 60).padStart(2, "0");
-            if (disp) disp.textContent = `⏳ متبقي: ${mm}:${ss}`;
-            if (left <= 0) {
-              clearInterval(focusInterval);
-              if (disp) disp.textContent = `🎉 أحسنت! أتممت جلسة التركيز وحصلت على +${reward} نقطة!`;
-              addPoints(reward, `إتمام جلسة تركيز (${mins} د)`);
-            }
-          }, 1000);
-        };
-      } else if (item.type === "ttt") {
-        let board = Array(9).fill("");
-        let gameOver = false;
-        body.innerHTML = `
-          <p>أنت تلعب بـ <strong>X</strong> ضد الجهاز <strong>O</strong>:</p>
-          <div id="tttBoard" style="display:grid;grid-template-columns:repeat(3,80px);gap:8px;justify-content:center;margin:14px 0;"></div>
-          <div id="tttStatus" class="out-box">دورك الآن (X)</div>
-          <button class="tool-btn" id="tttReset">لعبة جديدة</button>
-        `;
-        const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-        const checkWin = (p) => wins.some(w => w.every(i => board[i] === p));
-        const drawBoard = () => {
-          const el = document.getElementById("tttBoard");
-          el.innerHTML = "";
-          board.forEach((cell, idx) => {
-            const b = document.createElement("button");
-            b.textContent = cell;
-            b.style.cssText = "height:80px;font-size:1.8rem;font-weight:900;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#fff;cursor:pointer;";
-            b.onclick = () => {
-              if (cell || gameOver) return;
-              board[idx] = "X";
-              if (checkWin("X")) {
-                gameOver = true;
-                document.getElementById("tttStatus").textContent = "🎉 مبروك! فزت وحصلت على +15 نقطة إضافية!";
-                addPoints(15, "الفوز في لعبة إكس أو");
-              } else if (board.every(Boolean)) {
-                gameOver = true;
-                document.getElementById("tttStatus").textContent = "تعادل جميل!";
-              } else {
-                const empty = board.map((v, i) => v === "" ? i : -1).filter(i => i !== -1);
-                const aiMove = empty[Math.floor(Math.random() * empty.length)];
-                board[aiMove] = "O";
-                if (checkWin("O")) {
-                  gameOver = true;
-                  document.getElementById("tttStatus").textContent = "الجهاز فاز هذه الجولة، جرّب مرة أخرى!";
-                }
-              }
-              drawBoard();
-            };
-            el.appendChild(b);
-          });
-        };
-        document.getElementById("tttReset").onclick = () => {
-          board = Array(9).fill(""); gameOver = false;
-          document.getElementById("tttStatus").textContent = "دورك الآن (X)";
-          drawBoard();
-        };
-        drawBoard();
-      } else if (item.type === "rps") {
-        const opts = ["حجر 🪨", "ورقة 📄", "مقص ✂️"];
-        body.innerHTML = `
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${opts.map((o, i) => `<button class="tool-btn" data-rps="${i}">${o}</button>`).join("")}
-          </div>
-          <div id="rpsOut" class="out-box">اختر حركتك لتبدأ الجولة!</div>
-        `;
-        body.querySelectorAll("[data-rps]").forEach(btn => {
-          btn.onclick = () => {
-            const u = Number(btn.dataset.rps);
-            const c = Math.floor(Math.random() * 3);
-            let res = "تعادل!";
-            if ((u === 0 && c === 2) || (u === 1 && c === 0) || (u === 2 && c === 1)) {
-              res = "🎉 فزت بالجولة! (+10 نقاط إضافية)";
-              addPoints(10, "الفوز في حجر ورقة مقص");
-            } else if (u !== c) {
-              res = "حظاً أوفر في الجولة القادمة!";
-            }
-            document.getElementById("rpsOut").textContent = `أنت: ${opts[u]} | الجهاز: ${opts[c]} ⬅️ ${res}`;
-          };
-        });
-      } else if (item.type === "guess") {
-        let secret = Math.floor(Math.random() * 50) + 1;
-        let tries = 0;
-        body.innerHTML = `
-          <input type="number" id="guessNum" min="1" max="50" placeholder="أدخل رقماً من 1 إلى 50" />
-          <button class="tool-btn" id="guessBtn">تخمين</button>
-          <div id="guessOut" class="out-box">خمّن الرقم السري بين 1 و 50.</div>
-        `;
-        document.getElementById("guessBtn").onclick = () => {
-          const n = Number(document.getElementById("guessNum").value);
-          if (!n) return;
-          tries++;
-          if (n === secret) {
-            document.getElementById("guessOut").textContent = `🎯 أصبت الرقم (${secret}) في ${tries} محاولات! (+15 نقطة إضافية)`;
-            addPoints(15, "إصابة الرقم السري");
-            secret = Math.floor(Math.random() * 50) + 1;
-            tries = 0;
-          } else {
-            document.getElementById("guessOut").textContent = n < secret ? "الرقم السري أكبر من ذلك ⬆️" : "الرقم السري أصغر من ذلك ⬇️";
-          }
-        };
-      } else if (item.type === "tasbeeh") {
-        let count = 0;
-        body.innerHTML = `
-          <p>اللهم اغفر لضحايا حادث الدائري وارحمهم واجعل مثواهم الجنة</p>
-          <select id="dhikrSel">
-            <option>سبحان الله وبحمده</option>
-            <option>أستغفر الله العظيم وأتوب إليه</option>
-            <option>اللهم صلِّ وسلم على نبينا محمد</option>
-            <option>اللهم ارحم ضحايا حادث الدائري واغفر لهم</option>
-          </select>
-          <div id="tasbeehNum" class="out-box" style="font-size:2rem;text-align:center;font-weight:900;">0</div>
-          <button class="tool-btn" id="tasbeehIncBtn">📿 سبّح الآن (+5 نقاط كل 10 تسبيحات)</button>
-        `;
-        document.getElementById("tasbeehIncBtn").onclick = () => {
-          count++;
-          document.getElementById("tasbeehNum").textContent = count;
-          if (count % 10 === 0) addPoints(5, "إتمام 10 تسبيحات ودعوات");
-        };
-      } else if (item.type === "adhkar") {
-        body.innerHTML = `
-          <div class="out-box">• "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له."</div>
-          <div class="out-box">• "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور."</div>
-          <div class="out-box">• "رضيت بالله ربّاً، وبالإسلام ديناً، وبمحمد ﷺ نبيّاً."</div>
-        `;
-      } else if (item.type === "zakat") {
-        body.innerHTML = `
-          <input type="number" id="zakatAmount" placeholder="أدخل المبلغ المالي" />
-          <button class="tool-btn" id="calcZakatBtn">احسب الزكاة (2.5%)</button>
-          <div id="zakatOut" class="out-box">مقدار الزكاة سيظهر هنا.</div>
-        `;
-        document.getElementById("calcZakatBtn").onclick = () => {
-          const amt = Number(document.getElementById("zakatAmount").value);
-          if (!amt || amt <= 0) return;
-          document.getElementById("zakatOut").textContent = `قيمة الزكاة المستحقة (2.5%): ${(amt * 0.025).toFixed(2)}`;
-        };
-      } else if (item.type === "generic_ai") {
-        body.innerHTML = `
-          <p>اكتب موضوعك أو سؤالك لتوليد نتيجة ذكية فورية عبر <strong>${item.title}</strong>:</p>
-          <input id="genAiTopic" placeholder="مثال: أفكار مشاريع، خطة عمل، أو شرح موضوع..." />
-          <button class="tool-btn" id="runGenAiBtn">⚡ تشغيل الأداة الذكية</button>
-          <div id="genAiOut" class="out-box">أدخل موضوعك واضغط على زر التشغيل.</div>
-        `;
-        document.getElementById("runGenAiBtn").onclick = () => {
-          const topic = document.getElementById("genAiTopic").value.trim() || "موضوع عام";
-          document.getElementById("genAiOut").textContent =
-            `🤖 نتيجة (${item.title}):\n` +
-            `• الفكرة الأساسية: تحليل شامل ومباشر حول "${topic}".\n` +
-            `• الخطوة الأولى: تحديد الهدف بوضوح وتقسيمه إلى مهام صغيرة.\n` +
-            `• الخطوة الثانية: البدء بالتنفيذ العملي وقياس النتائج أولاً بأول.\n` +
-            `• نصيحة سريعة: الاستمرارية أهم من الكمال في البداية.`;
-          addPoints(10, `إتمام مهمة داخل ${item.title}`);
-        };
-      } else if (item.type === "generic_daily") {
-        body.innerHTML = `
-          <p>أدخل رقماً أو نصاً لاستخدام <strong>${item.title}</strong>:</p>
-          <input id="genDailyVal" placeholder="أدخل قيمة أو نصاً أو رقماً..." />
-          <button class="tool-btn" id="runGenDailyBtn">🛠️ تنفيذ الأداة</button>
-          <div id="genDailyOut" class="out-box">النتيجة ستظهر هنا.</div>
-        `;
-        document.getElementById("runGenDailyBtn").onclick = () => {
-          const raw = document.getElementById("genDailyVal").value.trim();
-          const num = Number(raw);
-          if (!raw) {
-            document.getElementById("genDailyOut").textContent = "من فضلك أدخل نصاً أو رقماً أولاً.";
-            return;
-          }
-          if (!isNaN(num)) {
-            document.getElementById("genDailyOut").textContent =
-              `📊 حسابات (${item.title}):\n` +
-              `• الرقم المدخل: ${num}\n` +
-              `• الضعف (×2): ${num * 2}\n` +
-              `• النسبة 10%: ${(num * 0.1).toFixed(2)}\n` +
-              `• النسبة 15%: ${(num * 0.15).toFixed(2)}`;
-          } else {
-            const words = raw.split(/\s+/).length;
-            const rev = raw.split("").reverse().join("");
-            document.getElementById("genDailyOut").textContent =
-              `📝 معالجة النص (${item.title}):\n` +
-              `• عدد الكلمات: ${words} | عدد الحروف: ${raw.length}\n` +
-              `• النص معكوساً: ${rev}`;
-          }
-          addPoints(10, `استخدام أداة ${item.title}`);
-        };
-      } else if (item.type === "generic_game") {
-        const target = Math.floor(Math.random() * 20) + 1;
-        let attempts = 0;
-        body.innerHTML = `
-          <p>تحدٍ سريع في <strong>${item.title}</strong>: اختر رقماً بين 1 و 20 وحاول إصابته!</p>
-          <input type="number" id="genGameGuess" min="1" max="20" placeholder="رقم من 1 إلى 20" />
-          <button class="tool-btn" id="runGenGameBtn">🎮 جرّب الآن</button>
-          <div id="genGameOut" class="out-box">أدخل رقماً للبدء...</div>
-        `;
-        document.getElementById("runGenGameBtn").onclick = () => {
-          const g = Number(document.getElementById("genGameGuess").value);
-          if (!g || g < 1 || g > 20) {
-            document.getElementById("genGameOut").textContent = "اكتب رقماً صحيحاً بين 1 و 20.";
-            return;
-          }
-          attempts++;
-          if (g === target) {
-            document.getElementById("genGameOut").textContent =
-              `🏆 كسبت التحدي! الرقم كان (${target}) بعد ${attempts} محاولة (+15 نقطة إضافية).`;
-            addPoints(15, `الفوز في ${item.title}`);
-          } else {
-            document.getElementById("genGameOut").textContent =
-              g < target ? `⬆️ جرّب رقماً أكبر من ${g} (محاولة رقم ${attempts})` : `⬇️ جرّب رقماً أصغر من ${g} (محاولة رقم ${attempts})`;
-          }
-        };
-      } else {
-        const cards = [
-          "🕊️ اللهم اغفر لضحايا حادث الدائري وارحمهم واجعل قبورهم روضة من رياض الجنة.",
-          "📿 ذكر اليوم: «سبحان الله وبحمده، سبحان الله العظيم».",
-          "🤲 دعاء: «اللهم ارزقنا علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً».",
-          "✨ فائدة: الإكثار من الاستغفار يفتح أبواب الطمأنينة والفرج."
-        ];
-        let idx = 0;
-        body.innerHTML = `
-          <p>بطاقة تفاعلية ضمن <strong>${item.title}</strong>:</p>
-          <div id="genIslOut" class="out-box" style="font-size:1.05rem;font-weight:700;">${cards[0]}</div>
-          <button class="tool-btn" id="nextIslCardBtn">🕌 بطاقة / ذكر التالي (+10 نقاط)</button>
-        `;
-        document.getElementById("nextIslCardBtn").onclick = () => {
-          idx = (idx + 1) % cards.length;
-          document.getElementById("genIslOut").textContent = cards[idx];
-          addPoints(10, `قراءة ذكر أو بطاقة في ${item.title}`);
-        };
-      }
-    }
-
-    function openRanksModal() {
-      const container = document.getElementById("ranksContainer");
-      container.innerHTML = RANKS.map(r => {
-        const unlocked = state.points >= r.min;
-        return `
-          <div class="rank-box ${unlocked ? "unlocked" : ""}">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>(${r.level}/50) ${r.title}</strong>
-              <span style="font-size:0.78rem;color:${unlocked ? "var(--emerald)" : "var(--muted)"};">${unlocked ? "مفتوح ✓" : `${r.min} نقطة`}</span>
-            </div>
-            <ul>${r.perks.map(p => `<li>${p}</li>`).join("")}</ul>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("ranksModal").classList.remove("hidden");
-    }
-
-    document.getElementById("ameenBtn").onclick = () => {
-      state.ameenCount += 1;
-      addPoints(5, "الدعاء لضحايا حادث الدائري (آمين)");
-    };
-
-    document.getElementById("editNameBtn").onclick = () => {
-      const nextName = prompt("اكتب اسمك لعرضه في بطاقة العضو بموقع حازم وهبة:", state.name);
-      if (nextName && nextName.trim()) {
-        state.name = nextName.trim().slice(0, 28);
-        saveState();
-        renderAllProfile();
-      }
-    };
-
-    document.getElementById("avatarSelect").onchange = (e) => {
-      state.avatar = e.target.value;
-      saveState();
-      renderAllProfile();
-    };
-
-    document.getElementById("frameSelect").onchange = (e) => {
-      state.frame = e.target.value;
-      saveState();
-      renderAllProfile();
-    };
-
-    document.getElementById("claimHourlyBtn").onclick = () => {
-      if (state.hourly.count >= 3 && !state.hourly.claimed) {
-        state.hourly.claimed = true;
-        addPoints(45, "إتمام تحدي الساعة السريع", false);
-      }
-    };
-
-    document.getElementById("openRanksBtn").onclick = openRanksModal;
-    document.getElementById("openDailyBtn").onclick = () => {
-      document.getElementById("wheelMsg").textContent = state.lastSpinDate === getTodayKey() ? "لقد أدرت عجلة الحظ اليوم، عد غداً!" : "";
-      document.getElementById("mysteryMsg").textContent = state.lastBoxDate === getTodayKey() ? "لقد فتحت صندوق اليوم، عد غداً!" : "";
-      document.getElementById("dailyModal").classList.remove("hidden");
-    };
-
-    let currentDeg = 0;
-    document.getElementById("spinWheelBtn").onclick = () => {
-      const today = getTodayKey();
-      if (state.lastSpinDate === today) {
-        document.getElementById("wheelMsg").textContent = "لفّة واحدة يومياً فقط، عد غداً!";
-        return;
-      }
-      const prizes = [15, 25, 40, 60, 80, 100];
-      const pick = prizes[Math.floor(Math.random() * prizes.length)];
-      currentDeg += 720 + Math.floor(Math.random() * 360);
-      document.getElementById("wheelCircle").style.transform = `rotate(${currentDeg}deg)`;
-      state.lastSpinDate = today;
-      setTimeout(() => {
-        let extraNote = "";
-        if (Math.random() < 0.4) {
-          activateDoublePoints(15);
-          extraNote = " + 🔥 مضاعف ×2 (15 دقيقة)";
-        }
-        document.getElementById("wheelMsg").textContent = `🎉 ربحت +${pick} نقطة من عجلة الحظ${extraNote}!`;
-        addPoints(pick, "جائزة عجلة الحظ اليومية");
-      }, 3500);
-    };
-
-    document.getElementById("openMysteryBtn").onclick = () => {
-      const today = getTodayKey();
-      if (state.lastBoxDate === today) {
-        document.getElementById("mysteryMsg").textContent = "لقد فتحت صندوق المفاجآت اليوم!";
-        return;
-      }
-      const boxPrizes = [20, 35, 50, 75];
-      const reward = boxPrizes[Math.floor(Math.random() * boxPrizes.length)];
-      state.lastBoxDate = today;
-      document.getElementById("mysteryIcon").textContent = "✨";
-      let extraNote = "";
-      if (Math.random() < 0.45) {
-        activateDoublePoints(15);
-        extraNote = " + 🔥 مضاعف ×2 (15 دقيقة)";
-      }
-      document.getElementById("mysteryMsg").textContent = `🎁 مفاجأة اليوم: +${reward} نقطة${extraNote}!`;
-      addPoints(reward, "صندوق المفاجآت اليومي");
-    };
-
-    document.getElementById("blitzBtn").onclick = () => {
-      clearInterval(blitzInterval);
-      let secLeft = 60;
-      let taps = 0;
-      const targetTaps = 12;
-      document.getElementById("workTitle").textContent = "⚡ تحدي 60 ثانية السريع!";
-      const body = document.getElementById("workBody");
-      body.innerHTML = `
-        <div class="blitz-banner">
-          <span>اضغط زر التحدي <strong>${targetTaps} مرات</strong> قبل انتهاء 60 ثانية!</span>
-          <strong id="blitzClock" style="color:#fde047;">01:00</strong>
-        </div>
-        <button class="tool-btn" id="blitzTapBtn">⚡ اضغط للتحدي (<span id="blitzCount">0</span>/${targetTaps})</button>
-        <div id="blitzRes" class="out-box">ابدأ الضغط الآن للفوز بـ +35 نقطة إضافية!</div>
-      `;
-      document.getElementById("workModal").classList.remove("hidden");
-
-      document.getElementById("blitzTapBtn").onclick = () => {
-        if (secLeft <= 0 || taps >= targetTaps) return;
-        taps++;
-        document.getElementById("blitzCount").textContent = taps;
-        if (taps >= targetTaps) {
-          clearInterval(blitzInterval);
-          document.getElementById("blitzRes").textContent = "🏆 كفو! أنهيت تحدي 60 ثانية بنجاح وربحت +35 نقطة!";
-          addPoints(35, "إتمام تحدي 60 ثانية السريع");
-        }
-      };
-
-      blitzInterval = setInterval(() => {
-        secLeft--;
-        const clock = document.getElementById("blitzClock");
-        if (clock) clock.textContent = `00:${String(Math.max(0, secLeft)).padStart(2, "0")}`;
-        if (secLeft <= 0) {
-          clearInterval(blitzInterval);
-          if (taps < targetTaps && document.getElementById("blitzRes")) {
-            document.getElementById("blitzRes").textContent = "انتهى الوقت! جرّب تحدي 60 ثانية مرة أخرى.";
+            alert("⏰ انتهت فترة الراحة (5 دقائق)! مستعدون لجولة مذاكرة جديدة؟");
+            setMode("focus");
           }
         }
       }, 1000);
     };
 
-    document.getElementById("certBtn").onclick = () => {
-      const rank = getRankByPoints(state.points);
-      document.getElementById("certPreviewArea").innerHTML = `
-        <div class="cert-card">
-          <div style="font-size:1.05rem;color:#cbd5e1;">شهادة تقدير وبطاقة إنجاز — موقع حازم وهبة</div>
-          <h3>${state.avatar} ${state.name}</h3>
-          <div style="font-weight:800;color:#6ee7b7;">الرتبة الحالية: (${rank.level}/50) ${rank.title}</div>
-          <div class="cert-stats">
-            <div class="cert-stat-box"><span>النقاط</span><br><strong>${state.points}</strong></div>
-            <div class="cert-stat-box"><span>المفضلة</span><br><strong>${state.favorites.length}</strong></div>
-            <div class="cert-stat-box"><span>دعوات الدائري</span><br><strong>${state.ameenCount}</strong></div>
+    document.getElementById("pauseTimerBtn").onclick = () => {
+      clearInterval(timerId);
+      timerId = null;
+    };
+
+    document.getElementById("resetTimerBtn").onclick = () => setMode(mode);
+
+    function renderStats() {
+      document.getElementById("studyPoints").textContent = db.points;
+      document.getElementById("completedSessions").textContent = db.sessions;
+      const doneCount = db.tasks.filter(t => t.done).length;
+      document.getElementById("completedTasksCount").textContent = doneCount;
+    }
+
+    function renderTasks() {
+      const box = document.getElementById("tasksContainer");
+      if (!db.tasks.length) {
+        box.innerHTML = `<div class="empty-msg">لا توجد مهام بعد. أضف أول مهمة لك ولصحابك!</div>`;
+        return;
+      }
+      box.innerHTML = db.tasks.map(t => `
+        <div class="task-item">
+          <div class="task-left">
+            <input type="checkbox" ${t.done ? "checked" : ""} data-toggle="${t.id}" />
+            <span class="task-subject">${escapeHTML(t.subject || "عام")}</span>
+            <span class="${t.done ? "done-text" : ""}">${escapeHTML(t.title)}</span>
           </div>
-          <p style="margin-top:12px;font-size:0.82rem;color:#cbd5e1;">🕊️ نسأل الله الرحمة والمغفرة لضحايا حادث الدائري</p>
+          <button class="btn-danger" data-del-task="${t.id}">حذف</button>
         </div>
-      `;
-      document.getElementById("certModal").classList.remove("hidden");
+      `).join("");
+
+      box.querySelectorAll("[data-toggle]").forEach(chk => {
+        chk.onchange = () => {
+          const item = db.tasks.find(x => x.id === chk.dataset.toggle);
+          if (!item) return;
+          if (!item.done && chk.checked) {
+            item.done = true;
+            addStudyPoints(15);
+          } else {
+            item.done = chk.checked;
+            saveDB();
+            renderStats();
+          }
+          renderTasks();
+        };
+      });
+
+      box.querySelectorAll("[data-del-task]").forEach(btn => {
+        btn.onclick = () => {
+          db.tasks = db.tasks.filter(x => x.id !== btn.dataset.delTask);
+          saveDB();
+          renderTasks();
+          renderStats();
+        };
+      });
+    }
+
+    document.getElementById("addTaskBtn").onclick = () => {
+      const subj = document.getElementById("taskSubjectInput").value.trim() || "مذاكرة";
+      const title = document.getElementById("taskTitleInput").value.trim();
+      if (!title) return;
+      db.tasks.unshift({ id: "t_" + Date.now(), subject: subj, title, done: false });
+      document.getElementById("taskTitleInput").value = "";
+      saveDB();
+      renderTasks();
     };
 
-    document.getElementById("printCertBtn").onclick = () => window.print();
-    document.getElementById("copyCertTextBtn").onclick = () => {
-      const rank = getRankByPoints(state.points);
-      const summary = `🏅 بطاقة إنجازي في موقع حازم وهبة:\nالاسم: ${state.name}\nالرتبة: (${rank.level}/50) ${rank.title}\nالنقاط: ${state.points}\nدعوات الدائري: ${state.ameenCount}`;
-      navigator.clipboard?.writeText(summary);
-      alert("تم نسخ ملخص الإنجاز!");
+    function renderNotes() {
+      const box = document.getElementById("notesContainer");
+      if (!db.notes.length) {
+        box.innerHTML = `<div class="empty-msg">اكتبوا أول سؤال أو ملاحظة بينكم هنا.</div>`;
+        return;
+      }
+      box.innerHTML = db.notes.map(n => `
+        <div class="note-box">
+          <div class="note-meta">
+            <span class="note-author">${escapeHTML(n.author)}</span>
+            <span>${escapeHTML(n.time)}</span>
+          </div>
+          <div>${escapeHTML(n.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("addNoteBtn").onclick = () => {
+      const author = document.getElementById("noteAuthorInput").value.trim() || "صاحب";
+      const text = document.getElementById("noteTextInput").value.trim();
+      if (!text) return;
+      const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      db.notes.unshift({ id: "n_" + Date.now(), author, text, time: nowTime });
+      document.getElementById("noteTextInput").value = "";
+      addStudyPoints(5);
+      saveDB();
+      renderNotes();
     };
 
-    document.getElementById("surpriseBtn").onclick = () => {
-      const randomItem = ALL_ITEMS[Math.floor(Math.random() * ALL_ITEMS.length)];
-      openWorkspace(randomItem.id);
+    function renderPdfs() {
+      const box = document.getElementById("pdfsContainer");
+      box.innerHTML = db.pdfs.map(p => {
+        if (p.isComingSoon) {
+          return `
+            <div class="pdf-card" style="border-style:dashed;border-color:#f59e0b;background:rgba(245,158,11,0.06);">
+              <div>
+                <strong style="color:#fde047;">${escapeHTML(p.title)}</strong>
+                <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">
+                  سيتم إضافة باقي المواد والنماذج تباعاً بإذن الله.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="pdf-card">
+            <div>
+              <strong>${escapeHTML(p.title)}</strong><br />
+              <a class="pdf-link" href="${escapeAttr(p.url)}" target="_blank" rel="noopener noreferrer">
+                📥 فتح ملف PDF ↗
+              </a>
+            </div>
+            <button class="btn-danger" data-del-pdf="${escapeAttr(p.id)}">حذف</button>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-del-pdf]").forEach(btn => {
+        btn.onclick = () => {
+          db.pdfs = db.pdfs.filter(x => x.id !== btn.dataset.delPdf);
+          saveDB();
+          renderPdfs();
+        };
+      });
+    }
+
+    document.getElementById("addPdfBtn").onclick = () => {
+      const title = document.getElementById("pdfTitleInput").value.trim();
+      const url = document.getElementById("pdfUrlInput").value.trim();
+      if (!title || !url) return;
+      const comingSoonIdx = db.pdfs.findIndex(x => x.isComingSoon);
+      const newPdf = { id: "pdf_" + Date.now(), title, url, isComingSoon: false };
+      if (comingSoonIdx !== -1) {
+        db.pdfs.splice(comingSoonIdx, 0, newPdf);
+      } else {
+        db.pdfs.push(newPdf);
+      }
+      document.getElementById("pdfTitleInput").value = "";
+      document.getElementById("pdfUrlInput").value = "";
+      addStudyPoints(10);
+      saveDB();
+      renderPdfs();
     };
 
-    document.getElementById("lvlTryBtn").onclick = () => {
-      document.getElementById("levelUpModal").classList.add("hidden");
-      const randomItem = ALL_ITEMS[Math.floor(Math.random() * ALL_ITEMS.length)];
-      openWorkspace(randomItem.id);
-    };
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.onclick = () => {
-        clearInterval(blitzInterval);
-        clearInterval(focusInterval);
-        document.getElementById(btn.dataset.close).classList.add("hidden");
-      };
-    });
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/'/g, "&#39;");
+    }
 
-    document.querySelectorAll(".tab-pill").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab-pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        activeSub = "الكل";
-        visibleLimit = 24;
-        renderSubFilters();
-        renderGrid();
-      };
-    });
-
-    document.getElementById("searchInput").oninput = () => {
-      visibleLimit = 24;
-      renderGrid();
-    };
-
-    document.getElementById("favToggleBtn").onclick = (e) => {
-      favOnly = !favOnly;
-      e.currentTarget.classList.toggle("active", favOnly);
-      renderGrid();
-    };
-
-    document.getElementById("loadMoreBtn").onclick = () => {
-      visibleLimit += 24;
-      renderGrid();
-    };
-
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-    renderAllProfile();
-    renderSubFilters();
-    renderGrid();
+    renderTimer();
+    renderStats();
+    renderTasks();
+    renderNotes();
+    renderPdfs();
   </script>
 </body>
 </html>
