@@ -35,10 +35,105 @@
       line-height: 1.65;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* بوابة الاسم قبل فتح الموقع */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.94);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card);
+      border: 1px solid #2b3c5a;
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .gate-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .gate-card h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .gate-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .gate-error {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    .gate-tip {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .container {
       max-width: 1280px;
       margin: 0 auto;
       padding: 20px 16px 45px;
+    }
+
+    /* بانر دعاء حادث الوراق */
+    .duaa-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .duaa-text strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #6ee7b7;
+      margin-bottom: 2px;
+    }
+
+    .duaa-text p {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
     }
 
     .topbar {
@@ -162,7 +257,6 @@
       border: 1px solid #24324d;
       border-radius: 18px;
       padding: 20px 14px;
-      margin-bottom: 14px;
     }
 
     .timer-digits {
@@ -257,7 +351,7 @@
       border-color: var(--sky);
     }
 
-    .task-list, .note-list, .pdf-list {
+    .task-list, .note-list, .models-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -306,7 +400,7 @@
 
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 18px;
     }
 
@@ -334,28 +428,62 @@
       font-weight: 800;
     }
 
-    .pdf-card {
+    /* تقسيمة المواد والنماذج */
+    .subjects-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .subject-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .subject-btn.active {
+      background: linear-gradient(135deg, var(--sky), #2563eb);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .model-card {
       background: var(--bg);
       border: 1px solid #22304a;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 13px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .pdf-link {
-      display: inline-block;
-      margin-top: 6px;
+    .model-link {
       color: var(--sky);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 800;
       text-decoration: none;
     }
 
-    .pdf-link:hover {
+    .model-link:hover {
       text-decoration: underline;
+    }
+
+    .coming-soon-card {
+      margin-top: 12px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #fde047;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
     }
 
     .empty-msg {
@@ -376,13 +504,37 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- بوابة الاسم قبل فتح الموقع -->
+  <div id="nameGate" class="gate-overlay">
+    <div class="gate-card">
+      <div class="gate-badge">أهلاً بك في ركن المذاكرة</div>
+      <h2>اكتب اسمك لفتح الموقع</h2>
+      <p>عشان نسجّل حضورك وإنجازاتك في المذاكرة، اكتب اسمك الأول أو اسمك الثنائي بوضوح.</p>
+
+      <input id="gateNameInput" type="text" maxlength="30" placeholder="مثال: حازم أو أحمد محمود" autocomplete="off" />
+      <button id="enterSiteBtn" class="btn btn-success" style="width:100%;margin-top:12px;">دخول إلى ركن المذاكرة ✨</button>
+
+      <div id="gateError" class="gate-error hidden"></div>
+      <div class="gate-tip">يُشترط أن يكون الاسم حروفاً واضحة (عربية أو إنجليزية) بدون أرقام أو رموز أو تكرار مبالغ فيه.</div>
+    </div>
+  </div>
+
+  <div id="appContent" class="container hidden">
+    <!-- دعاء حادث الوراق -->
+    <div class="duaa-banner">
+      <div class="duaa-text">
+        <strong>🕊️ دعاء لضحايا حادث الوراق</strong>
+        <p>اللهم اغفر لضحايا حادث الوراق وارحمهم رحمة واسعة، واجعل قبورهم روضة من رياض الجنة، وألهم أهلهم وذويهم الصبر والسلوان.</p>
+      </div>
+      <button id="ameenWaraqBtn" class="btn btn-success">🤲 آمين (+5 نقاط)</button>
+    </div>
+
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon">📚</div>
         <div>
-          <h1>ركن المذاكرة الجماعية</h1>
-          <p>مؤقت بومودورو، جدول المهام، أسئلة وملاحظات الصحاب، وملفات PDF</p>
+          <h1>ركن المذاكرة الجماعية — <span id="welcomeStudentName" style="color:var(--sky);"></span></h1>
+          <p>مؤقت بومودورو، جدول المهام، أسئلة الصحاب، وتقسيمة نماذج المواد PDF</p>
         </div>
       </div>
 
@@ -399,6 +551,7 @@
           <span>مهام منجزة</span>
           <strong id="completedTasksCount">0</strong>
         </div>
+        <button id="changeNameBtn" class="btn btn-ghost">تعديل الاسم</button>
       </div>
     </header>
 
@@ -449,8 +602,7 @@
           <span class="badge">تعاون سريع</span>
         </div>
 
-        <div class="form-inline" style="grid-template-columns: 1fr 2fr auto;">
-          <input id="noteAuthorInput" type="text" placeholder="اسمك" />
+        <div class="form-inline" style="grid-template-columns: 2.2fr auto;">
           <input id="noteTextInput" type="text" placeholder="اكتب سؤالاً أو ملخصاً أو تنبيهاً لصحابك..." />
           <button id="addNoteBtn" class="btn btn-primary">إرسال</button>
         </div>
@@ -460,94 +612,186 @@
 
       <div class="card">
         <div class="card-title">
-          <h2>📄 مكتبة ملفات PDF</h2>
-          <span class="badge">القرآن الكريم + مواد قادمة</span>
+          <h2>📄 تقسيمة المواد ونماذج PDF</h2>
+          <span class="badge">اضغط على المادة لعرض نماذجها</span>
         </div>
 
-        <div class="form-inline" style="grid-template-columns: 1fr 1.5fr auto;">
-          <input id="pdfTitleInput" type="text" placeholder="اسم الملف الإضافي" />
-          <input id="pdfUrlInput" type="url" placeholder="رابط ملف PDF (https://...)" />
-          <button id="addPdfBtn" class="btn btn-success">+ حفظ</button>
-        </div>
+        <div id="subjectsTabs" class="subjects-tabs"></div>
+        <div id="modelsContainer" class="models-list"></div>
 
-        <div id="pdfsContainer" class="pdf-list"></div>
+        <div class="coming-soon-card">
+          ⏳ انتظروا باقي المواد قريباً
+        </div>
       </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "study_squad_hub_v2";
+    const STORAGE_KEY = "study_squad_hub_v3";
 
-    const DEFAULT_PDFS = [
-      {
-        id: "quran-m5-a",
-        title: "القرآن الكريم — نموذج 5 (ملف 1)",
-        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf",
-        isComingSoon: false
-      },
-      {
-        id: "quran-m5-b",
-        title: "القرآن الكريم — نموذج 5 (ملف 2)",
-        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf",
-        isComingSoon: false
-      },
-      {
-        id: "quran-m3",
-        title: "القرآن الكريم — نموذج 3",
-        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%203.pdf",
-        isComingSoon: false
-      },
-      {
-        id: "quran-m4",
-        title: "القرآن الكريم — نموذج 4",
-        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%204.pdf",
-        isComingSoon: false
-      },
-      {
-        id: "quran-m5-c",
-        title: "القرآن الكريم — نموذج 5 (ملف 3)",
-        url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf",
-        isComingSoon: false
-      },
-      {
-        id: "coming-soon-subjects",
-        title: "⏳ انتظروا باقي المواد قريباً",
-        url: "",
-        isComingSoon: true
-      }
-    ];
+    const SUBJECTS_PDF = {
+      "القرآن الكريم": [
+        {
+          title: "القرآن الكريم — نموذج 1",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%201.pdf"
+        },
+        {
+          title: "القرآن الكريم — نموذج 2",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%202.pdf"
+        },
+        {
+          title: "القرآن الكريم — نموذج 3",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%203.pdf"
+        },
+        {
+          title: "القرآن الكريم — نموذج 4",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%204.pdf"
+        },
+        {
+          title: "القرآن الكريم — نموذج 5",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf"
+        }
+      ],
+      "الثقافة الإسلامية": [
+        {
+          title: "الثقافة الإسلامية — نموذج 1",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/%D9%86%D9%85%D9%88%D8%B0%D8%AC%201.pdf"
+        },
+        {
+          title: "الثقافة الإسلامية — نموذج 2",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/%D9%86%D9%85%D9%88%D8%B0%D8%AC%202.pdf"
+        },
+        {
+          title: "الثقافة الإسلامية — نموذج 3",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/%D9%86%D9%85%D9%88%D8%B0%D8%AC%203.pdf"
+        },
+        {
+          title: "الثقافة الإسلامية — نموذج 4",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/%D9%86%D9%85%D9%88%D8%B0%D8%AC%204.pdf"
+        },
+        {
+          title: "الثقافة الإسلامية — نموذج 5",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9/%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf"
+        }
+      ],
+      "التفسير": [
+        {
+          title: "التفسير — نموذج 1",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%81%D8%B3%D9%8A%D8%B1/%D9%86%D9%85%D9%88%D8%B0%D8%AC%201.pdf"
+        },
+        {
+          title: "التفسير — نموذج 2",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%81%D8%B3%D9%8A%D8%B1/%D9%86%D9%85%D9%88%D8%B0%D8%AC%202.pdf"
+        },
+        {
+          title: "التفسير — نموذج 3",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%81%D8%B3%D9%8A%D8%B1/%D9%86%D9%85%D9%88%D8%B0%D8%AC%203.pdf"
+        },
+        {
+          title: "التفسير — نموذج 4",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%81%D8%B3%D9%8A%D8%B1/%D9%86%D9%85%D9%88%D8%B0%D8%AC%204.pdf"
+        },
+        {
+          title: "التفسير — نموذج 5",
+          url: "https://mtrl.azhar.gov.eg/education/expexams/exp-exams/%D9%85%D9%88%D8%A7%D8%AF%20%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%81%D8%B3%D9%8A%D8%B1/%D9%86%D9%85%D9%88%D8%B0%D8%AC%205.pdf"
+        }
+      ]
+    };
 
     const defaultData = {
+      studentName: "",
       points: 0,
       sessions: 0,
       tasks: [
-        { id: "t1", subject: "القرآن الكريم", title: "مراجعة وحل نماذج القرآن الكريم PDF", done: false }
+        { id: "t1", subject: "القرآن الكريم", title: "مراجعة نماذج القرآن الكريم (1 إلى 5)", done: false }
       ],
       notes: [
         {
           id: "n1",
-          author: "فريق المذاكرة",
-          text: "بدأنا بنماذج القرآن الكريم PDF، وانتظروا باقي المواد قريباً!",
+          author: "ركن المذاكرة",
+          text: "اختر المادة من الأسفل لعرض نماذجها PDF، وانتظروا باقي المواد قريباً!",
           time: "الآن"
         }
-      ],
-      pdfs: DEFAULT_PDFS
+      ]
     };
 
     let db = Object.assign({}, defaultData, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
-    if (!Array.isArray(db.pdfs) || db.pdfs.length === 0) {
-      db.pdfs = DEFAULT_PDFS;
-    }
+    let selectedSubject = Object.keys(SUBJECTS_PDF)[0];
 
     function saveDB() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     }
+
+    // التحقق من صحة وحلاوة كتابة الاسم
+    function validateAndFormatName(raw) {
+      const cleaned = raw.trim().replace(/\s+/g, " ");
+      if (cleaned.length < 2) {
+        return { ok: false, msg: "اكتب اسماً واضحاً مكوناً من حرفين على الأقل." };
+      }
+      if (cleaned.length > 30) {
+        return { ok: false, msg: "الاسم طويل جداً، اجعله مختصراً وواضحاً." };
+      }
+      if (!/^[\u0621-\u064Aa-zA-Z\s]+$/.test(cleaned)) {
+        return { ok: false, msg: "اكتب الاسم بحروف فقط بدون أرقام أو رموز أو إيموجي." };
+      }
+      const words = cleaned.split(" ");
+      if (words.some(w => w.length < 2)) {
+        return { ok: false, msg: "تأكد أن كل جزء من الاسم مكتوب بشكل صحيح وكامل." };
+      }
+      if (/(.)\1{2,}/.test(cleaned)) {
+        return { ok: false, msg: "تجنب تكرار الحروف بشكل مبالغ فيه ليكون شكل الاسم جميلاً ومرتباً." };
+      }
+      const formatted = words
+        .map(w => (/^[a-zA-Z]+$/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w))
+        .join(" ");
+      return { ok: true, name: formatted };
+    }
+
+    function openGate(prefill = "") {
+      document.getElementById("gateNameInput").value = prefill;
+      document.getElementById("gateError").classList.add("hidden");
+      document.getElementById("nameGate").classList.remove("hidden");
+      document.getElementById("appContent").classList.add("hidden");
+      setTimeout(() => document.getElementById("gateNameInput").focus(), 50);
+    }
+
+    function unlockApp(name) {
+      db.studentName = name;
+      saveDB();
+      document.getElementById("welcomeStudentName").textContent = name;
+      document.getElementById("nameGate").classList.add("hidden");
+      document.getElementById("appContent").classList.remove("hidden");
+    }
+
+    document.getElementById("enterSiteBtn").onclick = () => {
+      const val = document.getElementById("gateNameInput").value;
+      const check = validateAndFormatName(val);
+      const errBox = document.getElementById("gateError");
+      if (!check.ok) {
+        errBox.textContent = check.msg;
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      unlockApp(check.name);
+    };
+
+    document.getElementById("gateNameInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("enterSiteBtn").click();
+    });
+
+    document.getElementById("changeNameBtn").onclick = () => openGate(db.studentName);
 
     function addStudyPoints(pts) {
       db.points += pts;
       saveDB();
       renderStats();
     }
+
+    document.getElementById("ameenWaraqBtn").onclick = () => {
+      addStudyPoints(5);
+      alert("🤲 تقبل الله دعاءك لضحايا حادث الوراق، وتمت إضافة +5 نقاط.");
+    };
 
     function playChime() {
       try {
@@ -565,6 +809,7 @@
       } catch (e) {}
     }
 
+    // --- مؤقت بومودورو ---
     const FOCUS_SEC = 25 * 60;
     const BREAK_SEC = 5 * 60;
     let mode = "focus";
@@ -632,6 +877,7 @@
 
     document.getElementById("resetTimerBtn").onclick = () => setMode(mode);
 
+    // --- المهام ---
     function renderStats() {
       document.getElementById("studyPoints").textContent = db.points;
       document.getElementById("completedSessions").textContent = db.sessions;
@@ -692,6 +938,7 @@
       renderTasks();
     };
 
+    // --- ملاحظات وأسئلة الصحاب ---
     function renderNotes() {
       const box = document.getElementById("notesContainer");
       if (!db.notes.length) {
@@ -710,7 +957,7 @@
     }
 
     document.getElementById("addNoteBtn").onclick = () => {
-      const author = document.getElementById("noteAuthorInput").value.trim() || "صاحب";
+      const author = db.studentName || "طالب";
       const text = document.getElementById("noteTextInput").value.trim();
       if (!text) return;
       const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
@@ -721,60 +968,35 @@
       renderNotes();
     };
 
-    function renderPdfs() {
-      const box = document.getElementById("pdfsContainer");
-      box.innerHTML = db.pdfs.map(p => {
-        if (p.isComingSoon) {
-          return `
-            <div class="pdf-card" style="border-style:dashed;border-color:#f59e0b;background:rgba(245,158,11,0.06);">
-              <div>
-                <strong style="color:#fde047;">${escapeHTML(p.title)}</strong>
-                <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">
-                  سيتم إضافة باقي المواد والنماذج تباعاً بإذن الله.
-                </div>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <div class="pdf-card">
-            <div>
-              <strong>${escapeHTML(p.title)}</strong><br />
-              <a class="pdf-link" href="${escapeAttr(p.url)}" target="_blank" rel="noopener noreferrer">
-                📥 فتح ملف PDF ↗
-              </a>
-            </div>
-            <button class="btn-danger" data-del-pdf="${escapeAttr(p.id)}">حذف</button>
-          </div>
-        `;
-      }).join("");
+    // --- تقسيمة المواد وعرض النماذج ---
+    function renderSubjectsAndModels() {
+      const tabsBox = document.getElementById("subjectsTabs");
+      const modelsBox = document.getElementById("modelsContainer");
+      const subjectNames = Object.keys(SUBJECTS_PDF);
 
-      box.querySelectorAll("[data-del-pdf]").forEach(btn => {
+      tabsBox.innerHTML = subjectNames.map(subj => `
+        <button class="subject-btn ${selectedSubject === subj ? "active" : ""}" data-subj="${escapeAttr(subj)}">
+          ${escapeHTML(subj)}
+        </button>
+      `).join("");
+
+      tabsBox.querySelectorAll("[data-subj]").forEach(btn => {
         btn.onclick = () => {
-          db.pdfs = db.pdfs.filter(x => x.id !== btn.dataset.delPdf);
-          saveDB();
-          renderPdfs();
+          selectedSubject = btn.dataset.subj;
+          renderSubjectsAndModels();
         };
       });
-    }
 
-    document.getElementById("addPdfBtn").onclick = () => {
-      const title = document.getElementById("pdfTitleInput").value.trim();
-      const url = document.getElementById("pdfUrlInput").value.trim();
-      if (!title || !url) return;
-      const comingSoonIdx = db.pdfs.findIndex(x => x.isComingSoon);
-      const newPdf = { id: "pdf_" + Date.now(), title, url, isComingSoon: false };
-      if (comingSoonIdx !== -1) {
-        db.pdfs.splice(comingSoonIdx, 0, newPdf);
-      } else {
-        db.pdfs.push(newPdf);
-      }
-      document.getElementById("pdfTitleInput").value = "";
-      document.getElementById("pdfUrlInput").value = "";
-      addStudyPoints(10);
-      saveDB();
-      renderPdfs();
-    };
+      const list = SUBJECTS_PDF[selectedSubject] || [];
+      modelsBox.innerHTML = list.map(m => `
+        <div class="model-card">
+          <strong>${escapeHTML(m.title)}</strong>
+          <a class="model-link" href="${escapeAttr(m.url)}" target="_blank" rel="noopener noreferrer">
+            📥 فتح PDF ↗
+          </a>
+        </div>
+      `).join("");
+    }
 
     function escapeHTML(str) {
       return String(str)
@@ -792,7 +1014,14 @@
     renderStats();
     renderTasks();
     renderNotes();
-    renderPdfs();
+    renderSubjectsAndModels();
+
+    const validSaved = validateAndFormatName(db.studentName || "");
+    if (validSaved.ok) {
+      unlockApp(validSaved.name);
+    } else {
+      openGate("");
+    }
   </script>
 </body>
 </html>
